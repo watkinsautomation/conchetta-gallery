@@ -34,9 +34,7 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse var(--spot-size) 75% at 50% 0%, var(--spot), transparent 70%),
-    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(0, 0, 0, 0.35), transparent 70%);
+  background: radial-gradient(ellipse var(--spot-size) 75% at 50% 0%, var(--spot), transparent 70%);
 }
 
 /* Small museum-label type. */

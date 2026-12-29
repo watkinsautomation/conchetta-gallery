@@ -24,18 +24,18 @@ export function ArrivalRoom({ room, galleryId, text, editing, settings }: RoomPr
   const w = (path: string) => (work ? editAttr(editing, { id: work._id, type: 'work', path }) : undefined)
 
   return (
-    <RoomShell room={room} attr={g()} data-room="arrival" className="min-h-[calc(100svh-80px)]">
+    <RoomShell room={room} attr={g()} data-room="arrival" spot={false} className="min-h-[calc(100svh-80px)]">
       <h2 id={`room-${room._key}`} className="sr-only">
         {room.title}
       </h2>
-      <div className="mx-auto grid min-h-[calc(100svh-80px)] max-w-[1600px] grid-rows-[auto_1fr_auto] px-6 pt-4 pb-12 md:px-12 lg:px-[7vw] lg:grid-cols-[1fr_minmax(0,1.15fr)] lg:grid-rows-1 lg:gap-16 lg:pt-0">
-        <div className="flex flex-col justify-end gap-6 lg:pb-[12vh]" data-arrival-text>
+      <div className="mx-auto grid min-h-[calc(100svh-80px)] max-w-[1600px] content-center gap-10 px-6 pt-2 pb-14 md:px-12 lg:grid-cols-[1fr_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-[7vw]">
+        <div className="order-2 flex flex-col gap-5 lg:order-1" data-arrival-text>
           <p className="label text-[var(--ink-soft)]">
             <span data-sanity={s('artistName')}>{settings?.artistName}</span>
             {settings?.artistName && settings?.city && <span aria-hidden> · </span>}
             <span data-sanity={s('city')}>{settings?.city}</span>
           </p>
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(3.4rem,10vw,9.5rem)] leading-[0.88] font-light tracking-[-0.02em]">
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(3.2rem,6.2vw,7rem)] leading-[0.92] font-light tracking-[-0.015em]">
             {settings?.siteName}
           </h1>
           {settings?.positioning ? (
@@ -48,19 +48,20 @@ export function ArrivalRoom({ room, galleryId, text, editing, settings }: RoomPr
           {room.intro && <p className="max-w-md text-sm leading-relaxed text-[var(--ink-soft)]">{room.intro}</p>}
         </div>
 
-        <figure className="relative m-0 flex flex-col items-center justify-end pt-10 lg:pt-0" data-arrival-piece>
+        <figure className="relative order-1 m-0 flex flex-col items-center lg:order-2" data-arrival-piece>
+          <div aria-hidden className="pointer-events-none absolute -top-[18%] left-1/2 h-[120%] w-[150%] -translate-x-1/2" style={{ background: 'radial-gradient(ellipse 38% 55% at 50% 0%, var(--spot), transparent 72%)' }} />
           {work?.mainImage?.asset ? (
             <SanityImage
               image={work.mainImage}
               attr={w('mainImage')}
               sizes="(min-width: 1024px) 50vw, 92vw"
               priority
-              className="relative z-10 max-h-[58svh] w-auto max-w-full object-contain shadow-[0_60px_80px_-40px_rgba(0,0,0,0.85)] lg:max-h-[70vh]"
+              className="relative z-10 max-h-[42svh] w-auto max-w-full object-contain lg:max-h-[56vh]"
             />
           ) : (
             <AddTarget label={text.editAddPrompt} attr={work ? w('mainImage') : g('.featuredWork')} className="w-full" />
           )}
-          <div className="-mt-6 w-[min(320px,60%)]">
+          <div className="relative -mt-3 w-[min(240px,55%)]">
             <Plinth
               plinth={pick(room.plinth, plinths, 'black')}
               lighting={pick(room.lighting, lights, 'spotlight')}
@@ -69,8 +70,8 @@ export function ArrivalRoom({ room, galleryId, text, editing, settings }: RoomPr
             />
           </div>
           {work && (
-            <figcaption className="mt-2 self-stretch lg:self-end">
-              <WorkLabel work={work} text={text} editing={editing} />
+            <figcaption className="relative mt-1">
+              <WorkLabel work={work} text={text} editing={editing} align="center" />
             </figcaption>
           )}
         </figure>

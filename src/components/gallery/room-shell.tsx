@@ -17,12 +17,14 @@ export function RoomShell({
   room,
   attr,
   className = '',
+  spot = true,
   children,
   ...rest
 }: {
   room: GalleryRoom
   attr?: string
   className?: string
+  spot?: boolean
   children: ReactNode
   'data-hscroll'?: boolean
   'data-room'?: string
@@ -35,7 +37,7 @@ export function RoomShell({
       data-accent={stegaClean(room.accent) || undefined}
       data-light={stegaClean(room.lighting) || 'gallery'}
       data-sanity={attr}
-      className={`spotlight grain relative overflow-hidden bg-[var(--wall)] text-[var(--ink)] ${className}`}
+      className={`${spot ? 'spotlight' : ''} grain relative overflow-hidden bg-[var(--wall)] text-[var(--ink)] ${className}`}
       {...rest}
     >
       {children}

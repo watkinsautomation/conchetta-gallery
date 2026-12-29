@@ -29,7 +29,7 @@ function RoomHeading({ props, attr }: { props: RoomProps; attr: (p?: string) => 
 function MoreLink({ href, label, attr }: { href: string; label?: string | null; attr?: string }) {
   if (!label) return null
   return (
-    <Link href={href} data-sanity={attr} className="label inline-block border-b border-[var(--accent)] pb-1 transition-colors hover:text-[var(--accent)]">
+    <Link href={href} data-sanity={attr} className="label inline-block self-start border-b border-[var(--accent)] pb-1 transition-colors hover:text-[var(--accent)]">
       {label}
     </Link>
   )
