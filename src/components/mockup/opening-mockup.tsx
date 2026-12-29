@@ -53,7 +53,9 @@ export function OpeningMockup({
   kicker,
   featured,
   works,
+  forceMotion = false,
 }: {
+  forceMotion?: boolean
   direction: Direction
   siteName?: string | null
   positioning?: string | null
@@ -61,7 +63,9 @@ export function OpeningMockup({
   featured: OpeningImage | null
   works: OpeningImage[]
 }) {
-  const { moving } = useMotion()
+  const motion = useMotion()
+  // ?motion=on lets a reviewer see the moving version even with reduced motion set.
+  const moving = motion.moving || (forceMotion && !motion.editing)
   const gl = useSyncExternalStore(noSubscribe, webglAvailable, () => null)
   const [visible, setVisible] = useState(true)
   const track = useRef<HTMLElement>(null)
@@ -108,7 +112,7 @@ export function OpeningMockup({
       {directions.map((d) => (
         <Link
           key={d.id}
-          href={`/mockup/opening?d=${d.id}`}
+          href={`/mockup/opening?d=${d.id}${forceMotion ? '&motion=on' : ''}`}
           scroll
           aria-current={d.id === direction ? 'page' : undefined}
           className={`label rounded-full px-3 py-2 whitespace-nowrap transition-colors md:px-4 ${d.id === direction ? 'bg-[var(--ink)] text-[var(--wall)]' : 'text-[var(--ink-soft)] hover:text-[var(--ink)]'}`}
@@ -125,6 +129,9 @@ export function OpeningMockup({
       <>
         {switcher}
         <section className="relative flex min-h-[100svh] flex-col items-center justify-center gap-8 px-6 py-24 text-center">
+          <p data-mockup className="label text-[var(--ink-soft)]">
+            {gl === false ? 'Mockup note: still version, this browser has no WebGL' : 'Mockup note: still version, reduced motion is on. Add ?motion=on to the address to see it move.'}
+          </p>
           {featured && (
             // eslint-disable-next-line @next/next/no-img-element -- Sanity CDN image, sized by the CDN.
             <img src={featured.url} alt="" className="max-h-[52svh] w-auto" />

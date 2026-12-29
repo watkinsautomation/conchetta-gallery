@@ -26,10 +26,10 @@ function toImage(work: GalleryWork | null | undefined, width: number): OpeningIm
  * share the same placeholder content; the chosen one replaces the Arrival room.
  * Private previews only: this route returns 404 on Production.
  */
-export default async function OpeningMockupPage({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+export default async function OpeningMockupPage({ searchParams }: { searchParams: Promise<{ d?: string; motion?: string }> }) {
   if (process.env.VERCEL_ENV === 'production') notFound()
   const { isEnabled: editing } = await draftMode()
-  const { d } = await searchParams
+  const { d, motion } = await searchParams
   const direction: Direction = d === 'molten' || d === 'kiln' ? d : 'frit'
   const [{ data }, { data: chrome }] = await Promise.all([sanityFetch({ query: HOME_QUERY, stega: false }), sanityFetch({ query: SITE_CHROME_QUERY, stega: false })])
   const gallery = data?.gallery
@@ -45,6 +45,7 @@ export default async function OpeningMockupPage({ searchParams }: { searchParams
     <>
       <OpeningMockup
         key={direction}
+        forceMotion={motion === 'on'}
         direction={direction}
         siteName={settings?.siteName}
         positioning={settings?.positioning}
