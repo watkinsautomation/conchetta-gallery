@@ -72,6 +72,13 @@
         },
         "optional": true
       },
+      "shippingLabel": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "pickupEnabled": {
         "type": "objectAttribute",
         "value": {
@@ -80,6 +87,20 @@
         "optional": true
       },
       "pickupText": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "localPrice": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "number"
+        },
+        "optional": true
+      },
+      "checkoutNote": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
@@ -411,6 +432,41 @@
         "optional": true
       },
       "successBody": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "successPieceLabel": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "successTotalLabel": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "successDeliveryLabel": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "orderEmailSubject": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "orderEmailBody": {
         "type": "objectAttribute",
         "value": {
           "type": "string"

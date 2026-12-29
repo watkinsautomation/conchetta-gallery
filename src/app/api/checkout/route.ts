@@ -41,29 +41,39 @@ export async function POST(request: NextRequest) {
   const oneOfAKind = work.kind === 'original' || work.kind === 'madeToOrder' || !work.kind
   if (oneOfAKind && (await hasOpenCheckout(stripe, work._id))) return back('reserved=1')
 
-  // Flat charge per parcel size, plus free local pickup if it is switched on.
+  // Insured flat charge per parcel size, plus local pickup or drop-off if switched on.
+  // Every name and amount comes from the Shipping document in Sanity.
   const band = work.shippingBand ?? 'small'
+  const shipsByPost = band !== 'pickupOnly'
+  const offersLocal = Boolean(shipping?.pickupEnabled) || !shipsByPost
   const shippingOptions: Stripe.Checkout.SessionCreateParams.ShippingOption[] = []
-  if (band !== 'pickupOnly') {
+  if (shipsByPost) {
     const amount = shipping?.[band as 'small' | 'medium' | 'large']
-    if (typeof amount !== 'number') return back('error=1') // shipping charge not set yet
+    const label = shipping?.shippingLabel?.trim()
+    if (typeof amount !== 'number' || !label) return back('error=1') // shipping not set up yet
     shippingOptions.push({
       shipping_rate_data: {
         type: 'fixed_amount',
-        display_name: 'Shipping',
+        display_name: label.slice(0, 100),
         fixed_amount: { amount: Math.round(amount * 100), currency: 'usd' },
+        metadata: { band },
       },
     })
   }
-  if (shipping?.pickupEnabled || band === 'pickupOnly') {
+  if (offersLocal) {
+    const label = shipping?.pickupText?.trim()
+    if (!label) return back('error=1')
+    const local = typeof shipping?.localPrice === 'number' ? shipping.localPrice : 0
     shippingOptions.push({
       shipping_rate_data: {
         type: 'fixed_amount',
-        display_name: (shipping?.pickupText ?? 'Local pickup').slice(0, 100),
-        fixed_amount: { amount: 0, currency: 'usd' },
+        display_name: label.slice(0, 100),
+        fixed_amount: { amount: Math.round(local * 100), currency: 'usd' },
+        metadata: { band: 'local' },
       },
     })
   }
+  const note = shipping?.checkoutNote?.trim()
 
   const countries = (shipping?.shipsTo ?? ['US']).filter((c): c is string => typeof c === 'string' && /^[A-Z]{2}$/.test(c))
 
@@ -80,13 +90,16 @@ export async function POST(request: NextRequest) {
           },
         },
       ],
-      shipping_address_collection: {
-        allowed_countries: (countries.length ? countries : ['US']) as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
-      },
+      // An address is only asked for when the piece can be posted.
+      shipping_address_collection: shipsByPost
+        ? { allowed_countries: (countries.length ? countries : ['US']) as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[] }
+        : undefined,
       shipping_options: shippingOptions,
+      phone_number_collection: { enabled: offersLocal },
+      custom_text: note ? { submit: { message: note.slice(0, 1200) } } : undefined,
       automatic_tax: { enabled: process.env.STRIPE_AUTOMATIC_TAX === '1' },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60,
-      metadata: { workId: work._id, slug: work.slug, kind: work.kind ?? 'original' },
+      metadata: { workId: work._id, slug: work.slug, kind: work.kind ?? 'original', band },
       payment_intent_data: { metadata: { workId: work._id, slug: work.slug, kind: work.kind ?? 'original' } },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout/cancelled?work=${encodeURIComponent(work.slug)}`,
