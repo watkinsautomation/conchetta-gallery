@@ -122,7 +122,7 @@ export type SiteSettings = {
   >;
   newsletterText?: string;
   contactSubjects?: Array<string>;
-  defaultWallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  defaultWallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   defaultAccent?: "copper" | "verdigris" | "gold";
   seo?: Seo;
   googleListings?: boolean;
@@ -355,7 +355,7 @@ export type ContactRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -374,7 +374,7 @@ export type CommissionsRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -387,7 +387,7 @@ export type AvailableRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -405,7 +405,7 @@ export type StudioRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -425,7 +425,7 @@ export type ProcessRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -443,7 +443,7 @@ export type SelectedWorksRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -461,7 +461,7 @@ export type ArrivalRoom = {
   title: string;
   anchor?: Slug;
   hidden?: boolean;
-  wallTone?: "plaster" | "charcoal" | "indigo" | "clay";
+  wallTone?: "night" | "charcoal" | "indigo" | "clay" | "plaster";
   lighting?: "gallery" | "evening" | "spotlight";
   layout?: "single" | "pair" | "row";
   plinth?: "stone" | "oak" | "black";
@@ -851,7 +851,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SITE_CHROME_QUERY
-// Query: {  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{    _id, _type, siteName, artistName, positioning, city, email, phone,    social[]{ _key, label, url },    defaultWallTone, defaultAccent  },  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]}
+// Query: {  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{    _id, _type, siteName, artistName, positioning, city, email, phone, newsletterText,    social[]{ _key, label, url },    defaultWallTone, defaultAccent  },  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]}
 export type SITE_CHROME_QUERY_RESULT = {
   settings: {
     _id: "siteSettings";
@@ -862,12 +862,14 @@ export type SITE_CHROME_QUERY_RESULT = {
     city: string | null;
     email: string | null;
     phone: string | null;
+    newsletterText: string | null;
     social: Array<{
       _key: string;
       label: string;
       url: string;
     }> | null;
-    defaultWallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
+    defaultWallTone:
+      "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
     defaultAccent: "copper" | "gold" | "verdigris" | null;
   } | null;
   text: {
@@ -959,169 +961,305 @@ export type SITE_SEO_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: *[_type == "gallery" && _id == "gallery"][0]{  _id, _type,  rooms[]{    _key, _type, title, "anchor": anchor.current, hidden, intro,    wallTone, lighting, layout, plinth, accent,    featuredWork->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } },    works[]->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }  }}
+// Query: {  "gallery": *[_type == "gallery" && _id == "gallery"][0]{    _id, _type,    rooms[]{      _key, _type, title, "anchor": anchor.current, hidden, intro,      wallTone, lighting, layout, plinth, accent,      featuredWork->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      works[]->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }    }  },  "about": *[_type == "about" && _id == "about"][0]{    _id, _type, heading, statement,    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  "commissions": *[_type == "commissions" && _id == "commissions"][0]{    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime  },  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }}
 export type HOME_QUERY_RESULT = {
-  _id: "gallery";
-  _type: "gallery";
-  rooms: Array<
-    | {
-        _key: string;
-        _type: "arrivalRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: {
-          _id: string;
-          _type: "work";
+  gallery: {
+    _id: "gallery";
+    _type: "gallery";
+    rooms: Array<
+      | {
+          _key: string;
+          _type: "arrivalRoom";
           title: string;
-          slug: string | null;
-          availability: "available" | "notForSale" | "reserved" | "sold";
-          priceOnRequest: boolean | null;
-          price: number | null;
-          kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
-          mainImage: {
-            asset: SanityImageAssetReference | null;
-            hotspot: SanityImageHotspot | null;
-            crop: SanityImageCrop | null;
-            alt: string | null;
-            lqip: string | null;
-            dimensions: SanityImageDimensions | null;
-          };
-        } | null;
-        works: null;
-      }
-    | {
-        _key: string;
-        _type: "availableRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: Array<{
-          _id: string;
-          _type: "work";
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: {
+            _id: string;
+            _type: "work";
+            title: string;
+            slug: string | null;
+            availability: "available" | "notForSale" | "reserved" | "sold";
+            priceOnRequest: boolean | null;
+            price: number | null;
+            kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+            mainImage: {
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            };
+            year: number | null;
+            materials: Array<string> | null;
+            dimensions: Dimensions | null;
+          } | null;
+          works: null;
+          stories: null;
+        }
+      | {
+          _key: string;
+          _type: "availableRoom";
           title: string;
-          slug: string | null;
-          availability: "available" | "notForSale" | "reserved" | "sold";
-          priceOnRequest: boolean | null;
-          price: number | null;
-          kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
-          mainImage: {
-            asset: SanityImageAssetReference | null;
-            hotspot: SanityImageHotspot | null;
-            crop: SanityImageCrop | null;
-            alt: string | null;
-            lqip: string | null;
-            dimensions: SanityImageDimensions | null;
-          };
-        }> | null;
-      }
-    | {
-        _key: string;
-        _type: "commissionsRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: null;
-      }
-    | {
-        _key: string;
-        _type: "contactRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: null;
-      }
-    | {
-        _key: string;
-        _type: "processRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: null;
-      }
-    | {
-        _key: string;
-        _type: "selectedWorksRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: Array<{
-          _id: string;
-          _type: "work";
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: Array<{
+            _id: string;
+            _type: "work";
+            title: string;
+            slug: string | null;
+            availability: "available" | "notForSale" | "reserved" | "sold";
+            priceOnRequest: boolean | null;
+            price: number | null;
+            kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+            mainImage: {
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            };
+            year: number | null;
+            materials: Array<string> | null;
+            dimensions: Dimensions | null;
+          }> | null;
+          stories: null;
+        }
+      | {
+          _key: string;
+          _type: "commissionsRoom";
           title: string;
-          slug: string | null;
-          availability: "available" | "notForSale" | "reserved" | "sold";
-          priceOnRequest: boolean | null;
-          price: number | null;
-          kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
-          mainImage: {
-            asset: SanityImageAssetReference | null;
-            hotspot: SanityImageHotspot | null;
-            crop: SanityImageCrop | null;
-            alt: string | null;
-            lqip: string | null;
-            dimensions: SanityImageDimensions | null;
-          };
-        }> | null;
-      }
-    | {
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: null;
+          stories: null;
+        }
+      | {
+          _key: string;
+          _type: "contactRoom";
+          title: string;
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: null;
+          stories: null;
+        }
+      | {
+          _key: string;
+          _type: "processRoom";
+          title: string;
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: null;
+          stories: Array<{
+            _id: string;
+            _type: "processStory";
+            title: string;
+            text: Array<{
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal";
+              listItem?: "bullet" | "number";
+              markDefs?: Array<{
+                href?: string;
+                _type: "link";
+                _key: string;
+              }>;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }> | null;
+            image: {
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          }> | null;
+        }
+      | {
+          _key: string;
+          _type: "selectedWorksRoom";
+          title: string;
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: Array<{
+            _id: string;
+            _type: "work";
+            title: string;
+            slug: string | null;
+            availability: "available" | "notForSale" | "reserved" | "sold";
+            priceOnRequest: boolean | null;
+            price: number | null;
+            kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+            mainImage: {
+              asset: SanityImageAssetReference | null;
+              hotspot: SanityImageHotspot | null;
+              crop: SanityImageCrop | null;
+              alt: string | null;
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            };
+            year: number | null;
+            materials: Array<string> | null;
+            dimensions: Dimensions | null;
+          }> | null;
+          stories: null;
+        }
+      | {
+          _key: string;
+          _type: "studioRoom";
+          title: string;
+          anchor: string | null;
+          hidden: boolean | null;
+          intro: string | null;
+          wallTone: "charcoal" | "clay" | "indigo" | "night" | "plaster" | null;
+          lighting: "evening" | "gallery" | "spotlight" | null;
+          layout: "pair" | "row" | "single" | null;
+          plinth: "black" | "oak" | "stone" | null;
+          accent: "copper" | "gold" | "verdigris" | null;
+          featuredWork: null;
+          works: null;
+          stories: null;
+        }
+    > | null;
+  } | null;
+  about: {
+    _id: "about";
+    _type: "about";
+    heading: string | null;
+    statement: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
         _key: string;
-        _type: "studioRoom";
-        title: string;
-        anchor: string | null;
-        hidden: boolean | null;
-        intro: string | null;
-        wallTone: "charcoal" | "clay" | "indigo" | "plaster" | null;
-        lighting: "evening" | "gallery" | "spotlight" | null;
-        layout: "pair" | "row" | "single" | null;
-        plinth: "black" | "oak" | "stone" | null;
-        accent: "copper" | "gold" | "verdigris" | null;
-        featuredWork: null;
-        works: null;
-      }
-  > | null;
-} | null;
+      }>;
+      style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }> | null;
+    portrait: {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string | null;
+      lqip: string | null;
+      dimensions: SanityImageDimensions | null;
+    } | null;
+    studioPhotos: Array<{
+      _key: string;
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string | null;
+      lqip: string | null;
+      dimensions: SanityImageDimensions | null;
+    }> | null;
+  } | null;
+  commissions: {
+    _id: "commissions";
+    _type: "commissions";
+    heading: string | null;
+    intro: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href?: string;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }> | null;
+    steps: Array<{
+      _key: string;
+      title: string;
+      text: string | null;
+    }> | null;
+    startingPrice: number | null;
+    depositPercent: number | null;
+    typicalTime: string | null;
+  } | null;
+  events: Array<{
+    _id: string;
+    _type: "event";
+    title: string;
+    start: string;
+    end: string | null;
+    place: string | null;
+    note: string | null;
+  }>;
+};
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SHOP_QUERY
@@ -1430,9 +1568,9 @@ export type CONTACT_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    _id, _type, siteName, artistName, positioning, city, email, phone,\n    social[]{ _key, label, url },\n    defaultWallTone, defaultAccent\n  },\n  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]\n}': SITE_CHROME_QUERY_RESULT;
+    '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    _id, _type, siteName, artistName, positioning, city, email, phone, newsletterText,\n    social[]{ _key, label, url },\n    defaultWallTone, defaultAccent\n  },\n  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]\n}': SITE_CHROME_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName, positioning, city, seo{ title, description }\n}': SITE_SEO_QUERY_RESULT;
-    '*[_type == "gallery" && _id == "gallery"][0]{\n  _id, _type,\n  rooms[]{\n    _key, _type, title, "anchor": anchor.current, hidden, intro,\n    wallTone, lighting, layout, plinth, accent,\n    featuredWork->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n },\n    works[]->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n }\n  }\n}': HOME_QUERY_RESULT;
+    '{\n  "gallery": *[_type == "gallery" && _id == "gallery"][0]{\n    _id, _type,\n    rooms[]{\n      _key, _type, title, "anchor": anchor.current, hidden, intro,\n      wallTone, lighting, layout, plinth, accent,\n      featuredWork->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      works[]->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }\n    }\n  },\n  "about": *[_type == "about" && _id == "about"][0]{\n    _id, _type, heading, statement,\n    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  "commissions": *[_type == "commissions" && _id == "commissions"][0]{\n    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime\n  },\n  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }\n}': HOME_QUERY_RESULT;
     '{\n  "works": *[_type == "work" && hidden != true && defined(slug.current)\n    && (!defined($category) || category->slug.current == $category)\n    && (!defined($status) || availability == $status)\n  ] | order(coalesce(year, 0) desc, _createdAt desc){ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, "category": category->{ _id, title, "slug": slug.current } },\n  "categories": *[_type == "category" && defined(slug.current)] | order(title asc){ _id, title, "slug": slug.current }\n}': SHOP_QUERY_RESULT;
     '*[_type == "work" && slug.current == $slug && hidden != true][0]{\n  \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions, howMade, quantity, shippingBand,\n  edition, seo{ title, description },\n  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "category": category->{ title, "slug": slug.current },\n  "series": series->{ title }\n}': WORK_QUERY_RESULT;
     '*[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }': WORK_SLUGS_QUERY_RESULT;

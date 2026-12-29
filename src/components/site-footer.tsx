@@ -14,7 +14,7 @@ export function SiteFooter({ settings, text, editing }: { settings: Settings; te
   const s = (path: string) => editAttr(editing, { id: 'siteSettings', type: 'siteSettings', path })
   const email = stegaClean(settings?.email)
   return (
-    <footer className="mt-24 flex flex-col gap-4 border-t border-[var(--wall-shadow)] px-6 py-10 text-sm text-[var(--ink-soft)] md:flex-row md:items-center md:justify-between md:px-12">
+    <footer className="flex flex-col gap-4 border-t border-[var(--line)] px-6 py-10 lg:px-[7vw] text-sm text-[var(--ink-soft)] md:flex-row md:items-center md:justify-between md:px-12">
       {text?.footerNote ? <p>{text.footerNote}</p> : <AddTarget label={text?.editAddPrompt} attr={editAttr(editing, { id: 'interfaceText', type: 'interfaceText', path: 'footerNote' })} />}
       <div className="flex flex-wrap gap-5">
         {email ? (

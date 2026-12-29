@@ -1,10 +1,11 @@
 // Named presentation presets. The artist picks a name; the site maps each name
 // to design tokens in src/app/theme.css, so no choice can break the design.
 export const wallTones = [
-  { title: 'Warm plaster', value: 'plaster' },
+  { title: 'Gallery black', value: 'night' },
   { title: 'Charcoal', value: 'charcoal' },
   { title: 'Deep indigo', value: 'indigo' },
   { title: 'River clay', value: 'clay' },
+  { title: 'Warm plaster', value: 'plaster' },
 ]
 
 export const lightingMoods = [

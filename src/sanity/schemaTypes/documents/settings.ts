@@ -48,7 +48,7 @@ export const siteSettings = defineType({
       type: 'string',
       group: 'look',
       options: { list: wallTones, layout: 'radio' },
-      initialValue: 'plaster',
+      initialValue: 'night',
     }),
     defineField({
       name: 'defaultAccent',

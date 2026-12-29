@@ -5,7 +5,7 @@ import { sanityFetch } from '@/sanity/lib/live'
 import { SHOP_QUERY, SITE_CHROME_QUERY } from '@/sanity/lib/queries'
 import { WorkCard } from '@/components/work-card'
 import { textAttr } from '@/components/text-attr'
-import type { RoomWork } from '@/components/room'
+import type { GalleryWork as RoomWork } from '@/components/gallery/types'
 
 type Search = Promise<{ category?: string; status?: string; sort?: string }>
 

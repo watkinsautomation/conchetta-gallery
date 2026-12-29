@@ -2,7 +2,7 @@ import { defineQuery } from 'next-sanity'
 
 export const SITE_CHROME_QUERY = defineQuery(`{
   "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{
-    _id, _type, siteName, artistName, positioning, city, email, phone,
+    _id, _type, siteName, artistName, positioning, city, email, phone, newsletterText,
     social[]{ _key, label, url },
     defaultWallTone, defaultAccent
   },
@@ -18,14 +18,30 @@ const workCard = `
   mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }
 `
 
-export const HOME_QUERY = defineQuery(`*[_type == "gallery" && _id == "gallery"][0]{
-  _id, _type,
-  rooms[]{
-    _key, _type, title, "anchor": anchor.current, hidden, intro,
-    wallTone, lighting, layout, plinth, accent,
-    featuredWork->{ ${workCard} },
-    works[]->{ ${workCard} }
-  }
+const img = `asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions`
+
+const workInRoom = `${workCard}, year, materials, dimensions`
+
+export const HOME_QUERY = defineQuery(`{
+  "gallery": *[_type == "gallery" && _id == "gallery"][0]{
+    _id, _type,
+    rooms[]{
+      _key, _type, title, "anchor": anchor.current, hidden, intro,
+      wallTone, lighting, layout, plinth, accent,
+      featuredWork->{ ${workInRoom} },
+      works[]->{ ${workInRoom} },
+      stories[]->{ _id, _type, title, text, image{ ${img} } }
+    }
+  },
+  "about": *[_type == "about" && _id == "about"][0]{
+    _id, _type, heading, statement,
+    portrait{ ${img} },
+    studioPhotos[0...2]{ _key, ${img} }
+  },
+  "commissions": *[_type == "commissions" && _id == "commissions"][0]{
+    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime
+  },
+  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }
 }`)
 
 export const SHOP_QUERY = defineQuery(`{

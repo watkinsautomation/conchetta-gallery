@@ -3,7 +3,7 @@ import { stegaClean } from 'next-sanity'
 import { editAttr } from '@/sanity/lib/edit'
 import { SanityImage } from './sanity-image'
 import { PriceLine } from './price'
-import type { RoomWork } from './room'
+import type { GalleryWork as RoomWork } from './gallery/types'
 
 export function WorkCard({ work, text, editing }: { work: RoomWork; text: Record<string, string | null | undefined>; editing: boolean }) {
   const w = (path: string) => editAttr(editing, { id: work._id, type: 'work', path })

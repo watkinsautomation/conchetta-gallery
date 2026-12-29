@@ -36,7 +36,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <div
-      data-wall={stegaClean(settings?.defaultWallTone) ?? 'plaster'}
+      data-wall={stegaClean(settings?.defaultWallTone) ?? 'night'}
       data-accent={stegaClean(settings?.defaultAccent) ?? 'copper'}
       className="min-h-screen bg-[var(--wall)] text-[var(--ink)]"
     >
@@ -47,13 +47,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         >
           {text?.skipToContent}
         </a>
-        <header className="flex flex-wrap items-baseline justify-between gap-4 px-6 py-5 md:px-12">
-          <Link href="/" className="font-[family-name:var(--font-display)] text-xl tracking-wide">
+        <header className="relative z-30 flex flex-wrap items-baseline justify-between gap-4 px-6 py-6 md:px-12 lg:px-[7vw]">
+          <Link href="/" className="font-[family-name:var(--font-display)] text-2xl tracking-wide">
             {settings?.siteName}
           </Link>
-          <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <nav aria-label="Main" className="label flex flex-wrap gap-x-6 gap-y-2 text-[var(--ink-soft)]">
             {nav.map(([href, key]) => (
-              <Link key={href} href={href} className="underline-offset-4 hover:underline" data-sanity={t(key)}>
+              <Link key={href} href={href} className="transition-colors hover:text-[var(--ink)]" data-sanity={t(key)}>
                 {text?.[key]}
               </Link>
             ))}

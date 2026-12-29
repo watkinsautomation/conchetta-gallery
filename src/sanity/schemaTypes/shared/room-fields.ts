@@ -38,7 +38,7 @@ export function roomFields() {
       type: 'string',
       group: 'look',
       options: { list: wallTones, layout: 'radio' },
-      initialValue: 'plaster',
+      initialValue: 'night',
     }),
     defineField({
       name: 'lighting',

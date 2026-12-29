@@ -1,51 +1,69 @@
 /* Design tokens. Sanity presets choose a name; these map each name to colours.
-   Defaults are the "plaster" wall and "copper" accent. */
+   The site default is the "night" wall (gallery black) and the "copper" accent. */
 :root,
-[data-wall='plaster'] {
-  --wall: #efe9e1;
-  --wall-shadow: #d9d0c4;
-  --ink: #26221e;
-  --ink-soft: #5c544b;
+[data-wall='night'] {
+  --wall: #121110;
+  --wall-shadow: #0a0909;
+  --wall-raised: #1c1a18;
+  --ink: #efe8de;
+  --ink-soft: #a59c90;
+  --line: rgba(239, 232, 222, 0.14);
 }
 [data-wall='charcoal'] {
-  --wall: #2b2a28;
-  --wall-shadow: #1c1b1a;
+  --wall: #262422;
+  --wall-shadow: #191817;
+  --wall-raised: #302d2a;
   --ink: #f2ede6;
-  --ink-soft: #bdb5aa;
+  --ink-soft: #b3aa9e;
+  --line: rgba(242, 237, 230, 0.14);
 }
 [data-wall='indigo'] {
-  --wall: #1f2640;
-  --wall-shadow: #151a2e;
+  --wall: #161b2e;
+  --wall-shadow: #0e1220;
+  --wall-raised: #1f2640;
   --ink: #eef0f7;
-  --ink-soft: #b4bad1;
+  --ink-soft: #a9b0c8;
+  --line: rgba(238, 240, 247, 0.14);
 }
 [data-wall='clay'] {
-  --wall: #b9876a;
-  --wall-shadow: #9a6b50;
-  --ink: #1f1713;
-  --ink-soft: #3f2e24;
+  --wall: #a9775c;
+  --wall-shadow: #8c5f46;
+  --wall-raised: #b9876a;
+  --ink: #1d1511;
+  --ink-soft: #3d2c22;
+  --line: rgba(29, 21, 17, 0.2);
+}
+[data-wall='plaster'] {
+  --wall: #ece5db;
+  --wall-shadow: #d6ccbf;
+  --wall-raised: #f4efe8;
+  --ink: #221e1a;
+  --ink-soft: #5f564c;
+  --line: rgba(34, 30, 26, 0.16);
 }
 
 :root,
 [data-accent='copper'] {
-  --accent: #b5652f;
+  --accent: #c27a45;
 }
 [data-accent='verdigris'] {
-  --accent: #3f8f7f;
+  --accent: #5aa594;
 }
 [data-accent='gold'] {
-  --accent: #b8902e;
+  --accent: #c9a24a;
 }
 
+/* Lighting moods: the colour and strength of the pool of light on the wall. */
+:root,
 [data-light='gallery'] {
-  --light-intensity: 1;
-  --light-warmth: #ffffff;
+  --spot: rgba(255, 248, 238, 0.16);
+  --spot-size: 70%;
 }
 [data-light='evening'] {
-  --light-intensity: 0.75;
-  --light-warmth: #ffd9a8;
+  --spot: rgba(255, 196, 140, 0.2);
+  --spot-size: 62%;
 }
 [data-light='spotlight'] {
-  --light-intensity: 1.3;
-  --light-warmth: #fff3e0;
+  --spot: rgba(255, 244, 226, 0.3);
+  --spot-size: 42%;
 }

@@ -2,8 +2,8 @@
 @import './theme.css';
 
 @theme {
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-cormorant), 'Iowan Old Style', Palatino, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 html {
@@ -15,9 +15,65 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background: var(--wall);
+  -webkit-font-smoothing: antialiased;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* A pool of light falling on the wall from above. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse var(--spot-size) 75% at 50% 0%, var(--spot), transparent 70%),
+    radial-gradient(ellipse 60% 30% at 50% 100%, rgba(0, 0, 0, 0.35), transparent 70%);
+}
+
+/* Small museum-label type. */
+.label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Fine grain over dark walls so flat colour reads as a surface. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Horizontal galleries: native, touch-friendly scrolling by default. The scroll
+   timeline takes over on wide screens when motion is allowed. */
+.hscroll-track {
+  scrollbar-width: none;
+}
+.hscroll-track::-webkit-scrollbar {
+  display: none;
+}
+[data-walk='on'] .hscroll-track {
+  overflow: visible;
+}
+
+/* The two wall panels that slide apart between rooms. Only shown while the
+   scroll timeline runs. */
+.door {
+  display: none;
+}
+[data-walk='on'] .door {
+  display: block;
 }
