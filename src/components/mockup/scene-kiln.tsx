@@ -16,31 +16,77 @@ import { smooth, type OpeningImage, type OpeningState } from './shared'
  */
 
 const posPath = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0.35, 8.5),
-  new THREE.Vector3(0, 0.3, 4.2),
-  new THREE.Vector3(0.15, 0.32, 2.3),
+  new THREE.Vector3(0, 0.35, 7.5),
+  new THREE.Vector3(0, 0.32, 3.4),
+  new THREE.Vector3(0.1, 0.32, 2.1),
   new THREE.Vector3(1.6, 0.4, 2.2),
   new THREE.Vector3(3.6, 0.35, 3.4),
   new THREE.Vector3(6.2, 0.3, 3.6),
 ])
 const lookPath = new THREE.CatmullRomCurve3([
   new THREE.Vector3(0, 0.2, 0),
-  new THREE.Vector3(0, 0.25, 0),
-  new THREE.Vector3(0, 0.3, 0),
+  new THREE.Vector3(0, 0.2, 0),
+  new THREE.Vector3(0, 0.22, 0),
   new THREE.Vector3(0.4, 0.3, 0),
   new THREE.Vector3(4.2, 0.35, -2.2),
   new THREE.Vector3(6.6, 0.35, -2.2),
 ])
 
+/**
+ * The photograph with its dark backdrop cut away, so the piece stands in the
+ * room instead of a photo panel. Mockup only: real photographs need a clean
+ * cut-out (or a backdrop colour this threshold can find).
+ */
+function useCutout(tex: THREE.Texture) {
+  return useMemo(() => {
+    const img = tex.image as HTMLImageElement
+    const w = 512
+    const h = Math.round((w * img.height) / img.width)
+    const c = document.createElement('canvas')
+    c.width = w
+    c.height = h
+    const ctx = c.getContext('2d')!
+    ctx.drawImage(img, 0, 0, w, h)
+    const d = ctx.getImageData(0, 0, w, h)
+    for (let i = 0; i < d.data.length; i += 4) {
+      const lum = (0.2126 * d.data[i]! + 0.7152 * d.data[i + 1]! + 0.0722 * d.data[i + 2]!) / 255
+      const a = Math.min(1, Math.max(0, (lum - 0.09) / 0.05))
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = a * 255
+      d.data[i + 3] = 255
+    }
+    // Keep the label text out: clear the bottom strip where the placeholder stamp sits.
+    ctx.putImageData(d, 0, 0)
+    ctx.fillStyle = '#000'
+    ctx.fillRect(0, h * 0.9, w, h * 0.1)
+    const t = new THREE.CanvasTexture(c)
+    return t
+  }, [tex])
+}
+
 function Piece({ url, aspect, position, height, gloss = 1 }: { url: string; aspect: number; position: [number, number, number]; height: number; gloss?: number }) {
   const tex = useTexture(url)
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 8
+  const alpha = useCutout(tex)
   return (
     <mesh position={position} castShadow>
       <planeGeometry args={[height * aspect, height]} />
-      <meshPhysicalMaterial map={tex} roughness={0.32} clearcoat={gloss} clearcoatRoughness={0.06} bumpMap={tex} bumpScale={0.25} />
+      <meshPhysicalMaterial map={tex} alphaMap={alpha} alphaTest={0.5} roughness={0.3} clearcoat={gloss} clearcoatRoughness={0.05} bumpMap={tex} bumpScale={0.25} side={THREE.DoubleSide} />
     </mesh>
+  )
+}
+
+function WallLight({ x }: { x: number }) {
+  const target = useMemo(() => {
+    const o = new THREE.Object3D()
+    o.position.set(x, 0.45, -2.45)
+    return o
+  }, [x])
+  return (
+    <>
+      <primitive object={target} />
+      <spotLight position={[x, 3.2, -1.0]} target={target} angle={0.27} penumbra={0.75} intensity={65} distance={7} decay={1.5} color="#fff0da" />
+    </>
   )
 }
 
@@ -50,19 +96,26 @@ function Rig({ state, kiln }: { state: RefObject<OpeningState>; kiln: RefObject<
   const look = useMemo(() => new THREE.Vector3(), [])
   const warm = useMemo(() => new THREE.Color('#ff6a24'), [])
   const white = useMemo(() => new THREE.Color('#fff1dc'), [])
-  useFrame((_, delta) => {
+  useFrame((s, delta) => {
+    // Portrait screens: a wider lens, so the piece and the wall still fit.
+    const cam = s.camera as THREE.PerspectiveCamera
+    const fov = s.size.width / s.size.height < 1 ? 52 : 34
+    if (cam.fov !== fov) {
+      cam.fov = fov
+      cam.updateProjectionMatrix()
+    }
     const st = state.current
     p.current += ((st?.p ?? 0) - p.current) * Math.min(1, delta * 4)
     const t = p.current
-    const pos = posPath.getPointAt(Math.min(0.999, t))
+    const pos = posPath.getPoint(Math.min(0.999, t))
     pos.x += (st?.mx ?? 0) * 0.12
     pos.y += (st?.my ?? 0) * 0.06
     camera.position.copy(pos)
-    lookPath.getPointAt(Math.min(0.999, t), look)
+    lookPath.getPoint(Math.min(0.999, t), look)
     camera.lookAt(look)
     const k = kiln.current
     if (k) {
-      k.intensity = 6 + 60 * smooth(0.02, 0.28, t)
+      k.intensity = 30 + 140 * smooth(0.02, 0.28, t)
       k.color.copy(warm).lerp(white, smooth(0.08, 0.32, t))
     }
   })
@@ -81,7 +134,7 @@ function Room({ featured, works, state }: { featured: OpeningImage; works: Openi
     <>
       <color attach="background" args={['#0b0a09']} />
       <fog attach="fog" args={['#0b0a09', 6, 16]} />
-      <ambientLight intensity={0.04} />
+      <ambientLight intensity={0.08} />
       <primitive object={target} />
       <SpotLight
         ref={kiln}
@@ -108,9 +161,9 @@ function Room({ featured, works, state }: { featured: OpeningImage; works: Openi
         <meshPhysicalMaterial color="#0c0c0c" roughness={0.22} clearcoat={1} clearcoatRoughness={0.05} />
       </mesh>
       <group rotation-x={-0.08}>
-        <Piece url={featured.url} aspect={fa} position={[0, 0.48, 0]} height={1.0} />
+        <Piece url={featured.url} aspect={fa} position={[0, 0.3, 0]} height={1.05} />
       </group>
-      <Sparkles count={60} scale={[1.6, 2.6, 1.6]} position={[0, 1.2, 0.6]} size={1.4} speed={0.25} opacity={0.5} color="#ffd9b0" />
+      <Sparkles count={60} scale={[1.6, 2.6, 1.6]} position={[0, 1.0, 0.6]} size={1.4} speed={0.25} opacity={0.5} color="#ffd9b0" />
 
       {/* The wall of selected works. */}
       <mesh position={[5, 1, -2.5]} receiveShadow>
@@ -122,7 +175,7 @@ function Room({ featured, works, state }: { featured: OpeningImage; works: Openi
         return (
           <group key={w.url}>
             <Piece url={w.url} aspect={w.width / w.height} position={[x, 0.45, -2.45]} height={1.05} gloss={0.8} />
-            <spotLight position={[x, 3.2, -1.2]} angle={0.42} penumbra={0.9} intensity={18} distance={6} color="#fff0da" target-position={[x, 0.45, -2.45]} />
+            <WallLight x={x} />
           </group>
         )
       })}

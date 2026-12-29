@@ -1,8 +1,8 @@
 'use client'
 /* eslint-disable react-hooks/immutability -- three.js objects, lights and shader uniforms are mutated every frame by design. */
 
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber'
+import { Suspense, useMemo, useRef, type RefObject } from 'react'
 import * as THREE from 'three'
 import type { OpeningImage, OpeningState } from './shared'
 
@@ -107,22 +107,16 @@ function Pool({ image, state }: { image: OpeningImage; state: RefObject<OpeningS
     [image],
   )
 
-  useEffect(() => {
-    const loader = new THREE.TextureLoader()
-    loader.setCrossOrigin('anonymous')
-    const tex = loader.load(image.url, () => {
-      uniforms.uHasTex.value = 1
-    })
-    tex.colorSpace = THREE.NoColorSpace // raw values: this shader writes display colour directly
-    uniforms.uTex.value = tex
-    return () => tex.dispose()
-  }, [image, uniforms])
+  const tex = useLoader(THREE.TextureLoader, image.url)
+  tex.colorSpace = THREE.NoColorSpace // raw values: this shader writes display colour directly
 
   useFrame((_, delta) => {
     const m = material.current
     if (!m) return
     const st = state.current
     const u = m.uniforms
+    u.uTex!.value = tex
+    u.uHasTex!.value = 1
     u.uTime!.value += delta
     u.uP!.value += ((st?.p ?? 0) - u.uP!.value) * Math.min(1, delta * 5)
     ;(u.uRes!.value as THREE.Vector2).set(size.width * viewport.dpr, size.height * viewport.dpr)
@@ -141,7 +135,9 @@ function Pool({ image, state }: { image: OpeningImage; state: RefObject<OpeningS
 export default function MoltenScene({ image, state, active }: { image: OpeningImage; state: RefObject<OpeningState>; active: boolean }) {
   return (
     <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.5]} gl={{ antialias: false, powerPreference: 'high-performance' }}>
-      <Pool image={image} state={state} />
+      <Suspense fallback={null}>
+        <Pool image={image} state={state} />
+      </Suspense>
     </Canvas>
   )
 }
