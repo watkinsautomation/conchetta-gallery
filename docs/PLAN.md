@@ -1,6 +1,6 @@
 # PLAN: The Conchetta Gallery website (Phase 0)
 
-Status: George answered the Phase 0 questions on 2026-12-29; waiting on his go-ahead to start stage 1. No application code has been written. No repo, Sanity dataset, Vercel project or Stripe object has been created.
+Status: approved by George on 2026-12-29 ("Start the build"). Stage 1 is next.
 
 ## 1. Inputs used
 
