@@ -25,6 +25,9 @@ export type ShippingRates = {
   medium?: number;
   large?: number;
   shipsTo?: Array<string>;
+  shipsWorldwide?: boolean;
+  internationalSurcharge?: number;
+  internationalLabel?: string;
   handlingTime?: string;
   shippingLabel?: string;
   pickupEnabled?: boolean;
@@ -51,6 +54,10 @@ export type InterfaceText = {
   statusNotForSale?: string;
   priceOnRequest?: string;
   buyButton?: string;
+  shipToLabel?: string;
+  shipToHome?: string;
+  shipToWorld?: string;
+  shipToLocal?: string;
   askButton?: string;
   viewWorkLink?: string;
   plinthDescription?: string;
@@ -898,6 +905,10 @@ export type SITE_CHROME_QUERY_RESULT = {
     statusNotForSale?: string;
     priceOnRequest?: string;
     buyButton?: string;
+    shipToLabel?: string;
+    shipToHome?: string;
+    shipToWorld?: string;
+    shipToLocal?: string;
     askButton?: string;
     viewWorkLink?: string;
     plinthDescription?: string;
@@ -1405,12 +1416,15 @@ export type WORK_CHECKOUT_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: SHIPPING_QUERY
-// Query: *[_type == "shippingRates" && _id == "shippingRates"][0]{  small, medium, large, shipsTo, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote}
+// Query: *[_type == "shippingRates" && _id == "shippingRates"][0]{  small, medium, large, shipsTo, shipsWorldwide, internationalSurcharge, internationalLabel, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote}
 export type SHIPPING_QUERY_RESULT = {
   small: number | null;
   medium: number | null;
   large: number | null;
   shipsTo: Array<string> | null;
+  shipsWorldwide: boolean | null;
+  internationalSurcharge: number | null;
+  internationalLabel: string | null;
   handlingTime: string | null;
   shippingLabel: string | null;
   pickupEnabled: boolean | null;
@@ -1591,7 +1605,7 @@ declare global {
     '*[_type == "work" && slug.current == $slug && hidden != true][0]{\n  \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions, howMade, quantity, shippingBand,\n  edition, seo{ title, description },\n  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "category": category->{ title, "slug": slug.current },\n  "series": series->{ title }\n}': WORK_QUERY_RESULT;
     '*[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }': WORK_SLUGS_QUERY_RESULT;
     '*[_type == "work" && _id == $id][0]{\n  _id, title, "slug": slug.current, availability, priceOnRequest, price, kind, quantity, shippingBand, hidden,\n  "image": mainImage.asset->url\n}': WORK_CHECKOUT_QUERY_RESULT;
-    '*[_type == "shippingRates" && _id == "shippingRates"][0]{\n  small, medium, large, shipsTo, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote\n}': SHIPPING_QUERY_RESULT;
+    '*[_type == "shippingRates" && _id == "shippingRates"][0]{\n  small, medium, large, shipsTo, shipsWorldwide, internationalSurcharge, internationalLabel, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote\n}': SHIPPING_QUERY_RESULT;
     '*[_type == "about" && _id == "about"][0]{\n  _id, _type, heading, statement, bio,\n  portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  studioPhotos[]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "cv": cv[confirmed == true]{ _key, kind, title, place, year }\n}': ABOUT_QUERY_RESULT;
     '*[_type == "commissions" && _id == "commissions"][0]{\n  _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime,\n  formFields[]{ _key, key, label, help, placeholder, options, required }, successMessage\n}': COMMISSIONS_QUERY_RESULT;
     '*[_type == "policyPage" && slug.current == $slug][0]{\n  _id, _type, title, body, effectiveDate, seo{ title, description }\n}': POLICY_QUERY_RESULT;

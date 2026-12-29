@@ -55,6 +55,13 @@ export default async function WorkPage({ params, searchParams }: { params: Param
   const availability = stegaClean(work.availability)
   const canBuy = availability === 'available' && !work.priceOnRequest && typeof work.price === 'number' && work.price > 0
   const size = sizeText(work.dimensions)
+  // Where the piece can go: home country, abroad, or local pickup or drop-off (open to anyone).
+  const postable = stegaClean(work.shippingBand) !== 'pickupOnly'
+  const choices = [
+    postable && { value: 'home', text: 'shipToHome' },
+    postable && shipping?.shipsWorldwide && { value: 'world', text: 'shipToWorld' },
+    (shipping?.pickupEnabled || !postable) && { value: 'local', text: 'shipToLocal' },
+  ].filter((c): c is { value: string; text: string } => Boolean(c))
   const materials = (work.materials ?? []).filter(Boolean)
 
   return (
@@ -100,9 +107,23 @@ export default async function WorkPage({ params, searchParams }: { params: Param
 
           <div className="mt-8 flex flex-wrap gap-3">
             {canBuy && (
-              <form method="post" action="/api/checkout">
+              <form method="post" action="/api/checkout" className="flex flex-col gap-4">
                 <input type="hidden" name="workId" value={stegaClean(work._id)} />
-                <button type="submit" className="rounded-full bg-[var(--ink)] px-6 py-3 text-[var(--wall)]" data-sanity={t('buyButton')}>
+                {choices.length > 1 && (
+                  <fieldset className="flex flex-col gap-2 text-sm" data-testid="ship-to">
+                    <legend className="label mb-2" data-sanity={t('shipToLabel')}>
+                      {text.shipToLabel}
+                    </legend>
+                    {choices.map((c, i) => (
+                      <label key={c.value} className="flex items-center gap-3">
+                        <input type="radio" name="destination" value={c.value} defaultChecked={i === 0} required className="accent-[var(--accent)]" />
+                        <span data-sanity={t(c.text)}>{text[c.text]}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                {choices.length === 1 && <input type="hidden" name="destination" value={choices[0]!.value} />}
+                <button type="submit" className="self-start rounded-full bg-[var(--ink)] px-6 py-3 text-[var(--wall)]" data-sanity={t('buyButton')}>
                   {text.buyButton}
                 </button>
               </form>

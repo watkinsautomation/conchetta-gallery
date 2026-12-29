@@ -68,7 +68,7 @@ export const WORK_CHECKOUT_QUERY = defineQuery(`*[_type == "work" && _id == $id]
 }`)
 
 export const SHIPPING_QUERY = defineQuery(`*[_type == "shippingRates" && _id == "shippingRates"][0]{
-  small, medium, large, shipsTo, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote
+  small, medium, large, shipsTo, shipsWorldwide, internationalSurcharge, internationalLabel, handlingTime, shippingLabel, pickupEnabled, pickupText, localPrice, checkoutNote
 }`)
 
 export const ABOUT_QUERY = defineQuery(`*[_type == "about" && _id == "about"][0]{

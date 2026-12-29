@@ -63,3 +63,8 @@ Everything the site needs from George or Jennifer. Items marked *placeholder* ha
 - Shipping: flat rate per size band. Amounts still to come, so checkout keeps refusing until they are entered.
 - Local buyers: pickup or in-person drop-off in the area (pickup wording updated). A drop-off option at checkout still needs its price or "free" from George.
 - Commissions: deposit for materials (amount still a placeholder: 50%), no time frame stated (removed), balance due when finished and before shipping (now in the commission intro).
+
+## Shipping, George 2026-12-29 (in the drafts)
+- Small $10, medium $20, large $30 "for now". Worldwide, $50 extra abroad. Anyone can pick up locally; drop-off within 30 miles of New Orleans.
+- Damage: not addressed for now (George). Commission deposits are case by case; any medium or style.
+- Still open: whether local pickup or drop-off has a charge (free now), and whether Puerto Rico and Guam ship at the US rate.

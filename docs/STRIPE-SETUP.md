@@ -7,7 +7,10 @@ Every secret goes straight into Vercel by George. None of them is ever pasted in
 
 1. **Buy button** (`/api/checkout`): reads the price, stock and shipping from Sanity on the server and opens Stripe Checkout.
    - A one-of-a-kind piece is held for 30 minutes while someone is paying, so two people can't buy it at once.
-   - Shipping choices: **insured flat rate for the piece's parcel size** (small, medium, large), and **local pickup or in-person drop-off** when that is switched on. A "pickup only" piece offers only the local choice.
+   - On the piece page the buyer picks where it goes: **within the US**, **another country**, or **local pickup or drop-off**. Stripe then accepts only addresses that fit that choice, so nobody can pay the US rate for a parcel going abroad.
+   - US: insured flat rate for the piece's parcel size (George, Dec 29: small $10, medium $20, large $30, "for now").
+   - Abroad: the same parcel charge plus the international extra ($50), to every country Stripe ships to. Puerto Rico and Guam count as abroad unless they are added to "Countries we ship to".
+   - Local: pickup is open to anyone, and drop-off is within 30 miles of New Orleans. No address is asked. It is free unless a local charge is set. A "pickup only" piece offers only this choice.
    - The note above the Pay button (no returns or exchanges, insured, care instructions) comes from the Shipping document in the editor.
    - The buyer's phone number is asked for whenever local pickup or drop-off is offered, so a handover can be arranged.
 2. **After paying** (`/checkout/success`): shows the piece, the delivery choice and the total, read back from Stripe. It shows no address or contact details.
@@ -43,7 +46,7 @@ Mark each secret **Sensitive**. After adding them, redeploy the branch.
 
 ## Before the real test order (launch step 3)
 
-- Shipping amounts per size: the drafts hold placeholders ($12 / $18 / $30, labelled "placeholder price").
+- Shipping amounts: George's figures are in the drafts ($10 / $20 / $30, plus $50 abroad). Publish the Shipping document before launch.
 - Drop-off: free by default. Set "Charge for local pickup or drop-off" if it should cost something.
 - Payment methods: the sandbox currently offers card, Link, Klarna, Affirm, Cash App, Amazon Pay, WeChat Pay and crypto. Choose which to keep in Stripe → Settings → Payment methods.
 - The name and branding on the Stripe page come from the Stripe account: the sandbox shows "The Conchetta sandbox". Set the public business name, logo and colours when the live account is activated.
