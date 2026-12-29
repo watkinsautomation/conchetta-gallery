@@ -48,7 +48,7 @@ Mark each secret **Sensitive**. After adding them, redeploy the branch.
 - Payment methods: the sandbox currently offers card, Link, Klarna, Affirm, Cash App, Amazon Pay, WeChat Pay and crypto. Choose which to keep in Stripe → Settings → Payment methods.
 - The name and branding on the Stripe page come from the Stripe account: the sandbox shows "The Conchetta sandbox". Set the public business name, logo and colours when the live account is activated.
 - Sales tax: `STRIPE_AUTOMATIC_TAX` stays off until the tax registration decision (launch step 4).
-- Publish the Shipping document and at least one available test piece. Checkout reads only published content, so drafts never go on sale.
+- Checkout on production reads only published content, so drafts never go on sale there. On the private preview (with `PREVIEW_SHOW_DRAFTS=1` and a test key), checkout sells the draft placeholder pieces instead, so the whole flow can be tried without publishing anything. Publish the Shipping document and the real pieces before launch.
 
 ## Test cards (test mode only)
 
