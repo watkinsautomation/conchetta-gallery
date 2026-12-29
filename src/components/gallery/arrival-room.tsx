@@ -29,7 +29,7 @@ export function ArrivalRoom({ room, galleryId, text, editing, settings }: RoomPr
         {room.title}
       </h2>
       <div className="mx-auto grid min-h-[calc(100svh-80px)] max-w-[1600px] content-center gap-10 px-6 pt-2 pb-14 md:px-12 lg:grid-cols-[1fr_minmax(0,1fr)] lg:items-center lg:gap-16 lg:px-[7vw]">
-        <div className="order-2 flex flex-col gap-5 lg:order-1" data-arrival-text>
+        <div className="flex flex-col gap-5" data-arrival-text>
           <p className="label text-[var(--ink-soft)]">
             <span data-sanity={s('artistName')}>{settings?.artistName}</span>
             {settings?.artistName && settings?.city && <span aria-hidden> · </span>}
@@ -48,15 +48,15 @@ export function ArrivalRoom({ room, galleryId, text, editing, settings }: RoomPr
           {room.intro && <p className="max-w-md text-sm leading-relaxed text-[var(--ink-soft)]">{room.intro}</p>}
         </div>
 
-        <figure className="relative order-1 m-0 flex flex-col items-center lg:order-2" data-arrival-piece>
-          <div aria-hidden className="pointer-events-none absolute -top-[18%] left-1/2 h-[120%] w-[150%] -translate-x-1/2" style={{ background: 'radial-gradient(ellipse 38% 55% at 50% 0%, var(--spot), transparent 72%)' }} />
+        <figure className="relative m-0 flex flex-col items-center" data-arrival-piece>
+          <div aria-hidden className="pointer-events-none absolute -top-[18%] left-1/2 h-[120%] w-[150%] -translate-x-1/2" style={{ background: 'radial-gradient(ellipse 38% 55% at 50% 0%, var(--spot), transparent 72%)' , maskImage: 'linear-gradient(to bottom, transparent, black 35%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 35%)' }} />
           {work?.mainImage?.asset ? (
             <SanityImage
               image={work.mainImage}
               attr={w('mainImage')}
               sizes="(min-width: 1024px) 50vw, 92vw"
               priority
-              className="relative z-10 max-h-[42svh] w-auto max-w-full object-contain lg:max-h-[56vh]"
+              className="relative z-10 max-h-[46svh] w-auto max-w-full object-contain lg:max-h-[52vh]"
             />
           ) : (
             <AddTarget label={text.editAddPrompt} attr={work ? w('mainImage') : g('.featuredWork')} className="w-full" />

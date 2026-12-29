@@ -37,7 +37,7 @@ export function SelectedWorksRoom({ room, galleryId, text, editing }: RoomProps)
             const w = (path: string) => editAttr(editing, { id: work._id, type: 'work', path })
             return (
               <li key={work._id} className="relative flex w-[82vw] shrink-0 snap-center flex-col gap-6 pt-6 sm:w-[60vw] md:w-[44vw] lg:w-[30vw]" data-light={i % 2 ? 'evening' : 'spotlight'}>
-                <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-[85%] w-[160%] -translate-x-1/2" style={{ background: 'radial-gradient(ellipse 34% 58% at 50% 0%, var(--spot), transparent 72%)' }} />
+                <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-[85%] w-[160%] -translate-x-1/2" style={{ background: 'radial-gradient(ellipse 34% 58% at 50% 0%, var(--spot), transparent 72%)' , maskImage: 'linear-gradient(to bottom, transparent, black 35%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 35%)' }} />
                 <div className="relative flex h-[48svh] items-end justify-center lg:h-[50vh]">
                   {work.mainImage?.asset ? (
                     <SanityImage
