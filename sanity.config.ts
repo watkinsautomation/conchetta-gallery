@@ -32,7 +32,8 @@ export default defineConfig({
       title: 'Edit the site',
       resolve,
       previewUrl: {
-        initial: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+        // The Studio is embedded in the same app, so the preview is this same site.
+        initial: '/',
         previewMode: { enable: '/api/draft-mode/enable' },
       },
     }),
