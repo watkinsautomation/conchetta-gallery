@@ -35,3 +35,13 @@ Reversible decisions made in Phase 0, one line each with the reason. Decisions t
 - Placeholder photo for seeds is a grey box from placehold.co labelled "[Placeholder: photo of piece]": never a stock photo of a piece.
 - Vercel project not linked to Git: Vercel's GitHub app is installed on gwatkins2090 only, not on watkinsautomation. Previews are uploaded file by file for now.
 - `SKIP_TYPECHECK=1` on Vercel Preview only: uploaded previews omit the generated types file; type checking runs locally and in CI.
+
+## 2026-12-29 art direction pass (George asked to see it filled with placeholders)
+- Default wall is "Gallery black" (new `night` preset); rooms can pick charcoal, indigo, clay or plaster. Dark walls make enamel colour read as lit.
+- Type: Cormorant Garamond (display) and Inter (body), via next/font, self-hosted at build.
+- Selected works is one long wall: pinned and scrubbed sideways by GSAP ScrollTrigger on screens 900px and wider; native swipe with scroll snap on phones, in the editor and with reduced motion. Native scroll position drives everything.
+- Transition between Arrival and Selected works: two wall panels slide apart, scrubbed to scroll. Shown only while the scroll timeline runs.
+- Lenis smooths the wheel only; GSAP owns scroll timelines. Both load after first paint, only on the home page.
+- Room index: a small "Rooms" button bottom-left opening a list of room links; Escape closes it and returns focus.
+- `PREVIEW_SHOW_DRAFTS=1` (Vercel Preview only) makes private previews render draft content without a Studio sign-in, so placeholder seed data can be reviewed. The code also requires VERCEL_ENV=preview, so Production can never show drafts.
+- Placeholder pictures are generated abstract studies stamped "PLACEHOLDER", made by `seed/placeholder-images/make-placeholders.py`. They are not pictures of real pieces.

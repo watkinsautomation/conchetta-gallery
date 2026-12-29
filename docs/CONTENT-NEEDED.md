@@ -50,3 +50,10 @@ Everything the site needs from George or Jennifer. Items marked *placeholder* ha
 - Words on buttons and messages: every entry is a bracketed placeholder
 - Shipping: small, medium and large charges are 0 until George gives the amounts; handling time and pickup wording are placeholders
 - About, commissions (50% deposit, $500 start, about 6 weeks are file 02 placeholders), one process story, one open studio date, one policy page
+
+## Placeholder pieces and pictures added 2026-12-29 (drafts only, never published)
+- Works "Placeholder piece 1" to "Placeholder piece 8": replace or delete each. Their prices (95 to 450), statuses, materials "[Material]" and sizes "[Size]" are all placeholders.
+- 12 placeholder pictures stamped "PLACEHOLDER": 8 piece pictures, 2 process pictures, 1 studio photo, 1 artist portrait.
+- Two process stories, the About heading and statement, the commission heading, intro and four steps, the room introductions, the shop and contact intros, the footer note and the cookie notice.
+- Social links point at the Instagram and Facebook home pages and are labelled "(placeholder)".
+- Commission starting price $500, deposit 50% and "about 6 weeks" are file 02 placeholders.
