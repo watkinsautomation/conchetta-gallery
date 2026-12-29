@@ -10,13 +10,13 @@ def grid(w, h):
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     return x / w, y / h
 
-def piece(name, w, h, shape, c1, c2, rim, bg=(22, 20, 19), label='Placeholder piece'):
+def piece(name, w, h, shape, c1, c2, rim, bg=(18, 17, 16), label='Placeholder piece'):
     x, y = grid(w, h)
     # background: dark wall with soft pool of light from above
     light = np.exp(-(((x - 0.5) / 0.55) ** 2 + ((y - 0.35) / 0.6) ** 2))
     img = np.zeros((h, w, 3), np.float32)
     for i in range(3):
-        img[..., i] = bg[i] + light * (38 + i * -4)
+        img[..., i] = bg[i]
     cx, cy = 0.5, 0.48
     ar = w / h
     dx, dy = (x - cx) * ar, (y - cy)
@@ -47,7 +47,7 @@ def piece(name, w, h, shape, c1, c2, rim, bg=(22, 20, 19), label='Placeholder pi
     # shadow under the piece
     sh = np.exp(-(((dx) / 0.32) ** 2 + ((y - (cy + 0.36)) / 0.025) ** 2))
     img *= (1 - 0.55 * sh * (~inside))[..., None]
-    grain = rng.normal(0, 3.5, (h, w, 1))
+    grain = rng.normal(0, 1.2, (h, w, 1))
     img = np.clip(img + grain, 0, 255).astype(np.uint8)
     im = Image.fromarray(img).filter(ImageFilter.GaussianBlur(0.6))
     d = ImageDraw.Draw(im)
@@ -60,9 +60,10 @@ def surface(name, w, h, c1, c2, label):
     x, y = grid(w, h)
     n = rng.normal(0, 1, (h // 24 + 1, w // 24 + 1)).astype(np.float32)
     n = np.array(Image.fromarray(((n - n.min()) / np.ptp(n) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.0
-    n2 = rng.normal(0, 1, (h // 4 + 1, w // 4 + 1)).astype(np.float32)
+    n2 = rng.normal(0, 1, (h // 10 + 1, w // 10 + 1)).astype(np.float32)
     n2 = np.array(Image.fromarray(((n2 - n2.min()) / np.ptp(n2) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)) / 255.0
-    m = np.clip(0.7 * n + 0.3 * n2, 0, 1)
+    m = np.clip(0.75 * n + 0.25 * n2, 0, 1)
+    m = np.array(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))) / 255.0
     img = np.zeros((h, w, 3), np.float32)
     for i in range(3):
         img[..., i] = c1[i] * (1 - m) + c2[i] * m
