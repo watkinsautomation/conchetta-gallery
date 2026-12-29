@@ -17,5 +17,11 @@ Updated 2026-12-29 04:30 UTC.
   - Build and tests need to reach `*.sanity.io`. This session's network blocks those hosts, so the app cannot run here.
   - CI cannot run the editability test until the repo has the Actions secrets `SANITY_API_READ_TOKEN` and `EDITABILITY_TEST_SECRET` (this session cannot set Actions secrets).
   - Vercel: project `conchetta-gallery` created (protected, no domain, env vars set for Preview). The first upload was marked Production by Vercel although no target was set; it was cancelled before it finished building, so nothing was served. A second upload was blocked pending George's decision.
-- Next: George picks how to run the stage 1 checks (see the stage 1 report). Meanwhile, stage S code (shop index, work page, checkout, inquiry form, policy pages).
-- Still open: flat shipping charge per size band; Stripe test keys in Vercel; Resend account for form email.
+- Stage S code written (not yet run anywhere):
+  - Header menu; `/shop` with category, availability and sort (works without JavaScript); `/work/[slug]` with photos, details, price, Buy and Ask buttons; `/about` (only confirmed CV entries are queried); `/commissions` with steps, terms and form; `/contact` with the inquiry form (piece pre-filled from `?work=`); policy pages at `/[slug]` (e.g. `/shipping`); `/checkout/success` and `/checkout/cancelled`.
+  - `/api/checkout`: re-reads the work from Sanity (published, no CDN), refuses anything not available, priced and in stock, holds one-of-a-kind pieces for 30 minutes by refusing while an open Stripe session exists, charges the flat rate for the piece's parcel size plus free pickup, and refuses if the size's charge is not set.
+  - `/api/stripe/webhook`: verifies the signature; on payment marks the piece Sold (or takes one off stock for repeatables), once per payment; refunds never put a piece back on sale.
+  - `/api/inquiry`: server-side validation, honeypot and timing check, sends through Resend, success only when Resend accepts. Nothing stored.
+  - `tests/shop.spec.ts`: form failure paths, checkout refusals, sold work cannot be bought, webhook refuses unsigned calls; paths that need Stripe, Resend or published fixtures skip with a stated reason.
+- Next: George picks how to run previews; then run all tests on a preview and report stage 1 and stage S together.
+- Still open: flat shipping charge per size band (checkout refuses until set); Stripe test secret key and webhook secret in Vercel; Sanity write token for the webhook; Resend account and sending domain for form email.

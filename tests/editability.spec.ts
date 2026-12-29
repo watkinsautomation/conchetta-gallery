@@ -9,7 +9,19 @@ import { allowlist } from './editability.allowlist'
  */
 
 const secret = process.env.EDITABILITY_TEST_SECRET
-const routes = ['/', '/this-page-does-not-exist']
+const routes = [
+  '/',
+  '/shop',
+  '/work/placeholder-work',
+  '/about',
+  '/commissions',
+  '/contact',
+  '/contact?work=placeholder-work',
+  '/shipping',
+  '/checkout/success',
+  '/checkout/cancelled',
+  '/this-page-does-not-exist',
+]
 
 type Found = {
   kind: 'text' | 'media' | 'control' | 'hitTarget'

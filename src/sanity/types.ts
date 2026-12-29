@@ -55,6 +55,47 @@ export type InterfaceText = {
   editPreviewToggle?: string;
   editCalmToggle?: string;
   editExitPreview?: string;
+  shopHeading?: string;
+  shopIntro?: string;
+  filterCategory?: string;
+  filterAllCategories?: string;
+  filterAvailability?: string;
+  filterAnyAvailability?: string;
+  filterAvailableOnly?: string;
+  sortLabel?: string;
+  sortNewest?: string;
+  sortPriceLow?: string;
+  sortPriceHigh?: string;
+  applyFilters?: string;
+  shopEmpty?: string;
+  backToShop?: string;
+  labelMaterials?: string;
+  labelSize?: string;
+  labelYear?: string;
+  labelHowMade?: string;
+  labelShipping?: string;
+  reservedNotice?: string;
+  checkoutError?: string;
+  successTitle?: string;
+  successBody?: string;
+  cancelledTitle?: string;
+  cancelledBody?: string;
+  commissionFrom?: string;
+  commissionDeposit?: string;
+  commissionTime?: string;
+  contactHeading?: string;
+  contactIntro?: string;
+  formName?: string;
+  formEmail?: string;
+  formSubject?: string;
+  formWork?: string;
+  formMessage?: string;
+  formSend?: string;
+  formSending?: string;
+  formSuccess?: string;
+  formError?: string;
+  formRequired?: string;
+  formInvalidEmail?: string;
   footerNote?: string;
   cookieNotice?: string;
   notFoundTitle?: string;
@@ -80,6 +121,7 @@ export type SiteSettings = {
     } & SocialLink
   >;
   newsletterText?: string;
+  contactSubjects?: Array<string>;
   defaultWallTone?: "plaster" | "charcoal" | "indigo" | "clay";
   defaultAccent?: "copper" | "verdigris" | "gold";
   seo?: Seo;
@@ -853,6 +895,47 @@ export type SITE_CHROME_QUERY_RESULT = {
     editPreviewToggle?: string;
     editCalmToggle?: string;
     editExitPreview?: string;
+    shopHeading?: string;
+    shopIntro?: string;
+    filterCategory?: string;
+    filterAllCategories?: string;
+    filterAvailability?: string;
+    filterAnyAvailability?: string;
+    filterAvailableOnly?: string;
+    sortLabel?: string;
+    sortNewest?: string;
+    sortPriceLow?: string;
+    sortPriceHigh?: string;
+    applyFilters?: string;
+    shopEmpty?: string;
+    backToShop?: string;
+    labelMaterials?: string;
+    labelSize?: string;
+    labelYear?: string;
+    labelHowMade?: string;
+    labelShipping?: string;
+    reservedNotice?: string;
+    checkoutError?: string;
+    successTitle?: string;
+    successBody?: string;
+    cancelledTitle?: string;
+    cancelledBody?: string;
+    commissionFrom?: string;
+    commissionDeposit?: string;
+    commissionTime?: string;
+    contactHeading?: string;
+    contactIntro?: string;
+    formName?: string;
+    formEmail?: string;
+    formSubject?: string;
+    formWork?: string;
+    formMessage?: string;
+    formSend?: string;
+    formSending?: string;
+    formSuccess?: string;
+    formError?: string;
+    formRequired?: string;
+    formInvalidEmail?: string;
     footerNote?: string;
     cookieNotice?: string;
     notFoundTitle?: string;
@@ -1040,12 +1123,325 @@ export type HOME_QUERY_RESULT = {
   > | null;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: SHOP_QUERY
+// Query: {  "works": *[_type == "work" && hidden != true && defined(slug.current)    && (!defined($category) || category->slug.current == $category)    && (!defined($status) || availability == $status)  ] | order(coalesce(year, 0) desc, _createdAt desc){   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, "category": category->{ _id, title, "slug": slug.current } },  "categories": *[_type == "category" && defined(slug.current)] | order(title asc){ _id, title, "slug": slug.current }}
+export type SHOP_QUERY_RESULT = {
+  works: Array<{
+    _id: string;
+    _type: "work";
+    title: string;
+    slug: string;
+    availability: "available" | "notForSale" | "reserved" | "sold";
+    priceOnRequest: boolean | null;
+    price: number | null;
+    kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+    mainImage: {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string | null;
+      lqip: string | null;
+      dimensions: SanityImageDimensions | null;
+    };
+    year: number | null;
+    category: {
+      _id: string;
+      title: string;
+      slug: string | null;
+    } | null;
+  }>;
+  categories: Array<{
+    _id: string;
+    title: string;
+    slug: string;
+  }>;
+};
+
+// Source: src/sanity/lib/queries.ts
+// Variable: WORK_QUERY
+// Query: *[_type == "work" && slug.current == $slug && hidden != true][0]{    _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions, howMade, quantity, shippingBand,  edition, seo{ title, description },  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },  "category": category->{ title, "slug": slug.current },  "series": series->{ title }}
+export type WORK_QUERY_RESULT = {
+  _id: string;
+  _type: "work";
+  title: string;
+  slug: string | null;
+  availability: "available" | "notForSale" | "reserved" | "sold";
+  priceOnRequest: boolean | null;
+  price: number | null;
+  kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+  mainImage: {
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  };
+  year: number | null;
+  materials: Array<string> | null;
+  dimensions: Dimensions | null;
+  howMade: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: never;
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  quantity: number | null;
+  shippingBand: "large" | "medium" | "pickupOnly" | "small" | null;
+  edition: {
+    size?: number;
+    note?: string;
+  } | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+  images: Array<{
+    _key: string;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    caption: string | null;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  }> | null;
+  category: {
+    title: string;
+    slug: string | null;
+  } | null;
+  series: {
+    title: string;
+  } | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: WORK_SLUGS_QUERY
+// Query: *[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }
+export type WORK_SLUGS_QUERY_RESULT = Array<{
+  slug: string;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: WORK_CHECKOUT_QUERY
+// Query: *[_type == "work" && _id == $id][0]{  _id, title, "slug": slug.current, availability, priceOnRequest, price, kind, quantity, shippingBand, hidden,  "image": mainImage.asset->url}
+export type WORK_CHECKOUT_QUERY_RESULT = {
+  _id: string;
+  title: string;
+  slug: string | null;
+  availability: "available" | "notForSale" | "reserved" | "sold";
+  priceOnRequest: boolean | null;
+  price: number | null;
+  kind: "edition" | "madeToOrder" | "original" | "repeatable" | null;
+  quantity: number | null;
+  shippingBand: "large" | "medium" | "pickupOnly" | "small" | null;
+  hidden: boolean | null;
+  image: string | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: SHIPPING_QUERY
+// Query: *[_type == "shippingRates" && _id == "shippingRates"][0]{  small, medium, large, shipsTo, handlingTime, pickupEnabled, pickupText}
+export type SHIPPING_QUERY_RESULT = {
+  small: number | null;
+  medium: number | null;
+  large: number | null;
+  shipsTo: Array<string> | null;
+  handlingTime: string | null;
+  pickupEnabled: boolean | null;
+  pickupText: string | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ABOUT_QUERY
+// Query: *[_type == "about" && _id == "about"][0]{  _id, _type, heading, statement, bio,  portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },  studioPhotos[]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },  "cv": cv[confirmed == true]{ _key, kind, title, place, year }}
+export type ABOUT_QUERY_RESULT = {
+  _id: "about";
+  _type: "about";
+  heading: string | null;
+  statement: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  bio: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  portrait: {
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  } | null;
+  studioPhotos: Array<{
+    _key: string;
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    lqip: string | null;
+    dimensions: SanityImageDimensions | null;
+  }> | null;
+  cv: Array<{
+    _key: string;
+    kind:
+      | "award"
+      | "collection"
+      | "education"
+      | "exhibition"
+      | "grant"
+      | "press"
+      | "residency"
+      | null;
+    title: string;
+    place: string | null;
+    year: number | null;
+  }> | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: COMMISSIONS_QUERY
+// Query: *[_type == "commissions" && _id == "commissions"][0]{  _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime,  formFields[]{ _key, key, label, help, placeholder, options, required }, successMessage}
+export type COMMISSIONS_QUERY_RESULT = {
+  _id: "commissions";
+  _type: "commissions";
+  heading: string | null;
+  intro: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  steps: Array<{
+    _key: string;
+    title: string;
+    text: string | null;
+  }> | null;
+  startingPrice: number | null;
+  depositPercent: number | null;
+  typicalTime: string | null;
+  formFields: Array<{
+    _key: string;
+    key: string | null;
+    label: string;
+    help: string | null;
+    placeholder: string | null;
+    options: Array<string> | null;
+    required: boolean | null;
+  }> | null;
+  successMessage: string | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: POLICY_QUERY
+// Query: *[_type == "policyPage" && slug.current == $slug][0]{  _id, _type, title, body, effectiveDate, seo{ title, description }}
+export type POLICY_QUERY_RESULT = {
+  _id: string;
+  _type: "policyPage";
+  title: string;
+  body: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  effectiveDate: string | null;
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: CONTACT_QUERY
+// Query: *[_type == "siteSettings" && _id == "siteSettings"][0]{ _id, contactSubjects }
+export type CONTACT_QUERY_RESULT = {
+  _id: "siteSettings";
+  contactSubjects: Array<string> | null;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    _id, _type, siteName, artistName, positioning, city, email, phone,\n    social[]{ _key, label, url },\n    defaultWallTone, defaultAccent\n  },\n  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]\n}': SITE_CHROME_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName, positioning, city, seo{ title, description }\n}': SITE_SEO_QUERY_RESULT;
     '*[_type == "gallery" && _id == "gallery"][0]{\n  _id, _type,\n  rooms[]{\n    _key, _type, title, "anchor": anchor.current, hidden, intro,\n    wallTone, lighting, layout, plinth, accent,\n    featuredWork->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n },\n    works[]->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n }\n  }\n}': HOME_QUERY_RESULT;
+    '{\n  "works": *[_type == "work" && hidden != true && defined(slug.current)\n    && (!defined($category) || category->slug.current == $category)\n    && (!defined($status) || availability == $status)\n  ] | order(coalesce(year, 0) desc, _createdAt desc){ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, "category": category->{ _id, title, "slug": slug.current } },\n  "categories": *[_type == "category" && defined(slug.current)] | order(title asc){ _id, title, "slug": slug.current }\n}': SHOP_QUERY_RESULT;
+    '*[_type == "work" && slug.current == $slug && hidden != true][0]{\n  \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions, howMade, quantity, shippingBand,\n  edition, seo{ title, description },\n  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "category": category->{ title, "slug": slug.current },\n  "series": series->{ title }\n}': WORK_QUERY_RESULT;
+    '*[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }': WORK_SLUGS_QUERY_RESULT;
+    '*[_type == "work" && _id == $id][0]{\n  _id, title, "slug": slug.current, availability, priceOnRequest, price, kind, quantity, shippingBand, hidden,\n  "image": mainImage.asset->url\n}': WORK_CHECKOUT_QUERY_RESULT;
+    '*[_type == "shippingRates" && _id == "shippingRates"][0]{\n  small, medium, large, shipsTo, handlingTime, pickupEnabled, pickupText\n}': SHIPPING_QUERY_RESULT;
+    '*[_type == "about" && _id == "about"][0]{\n  _id, _type, heading, statement, bio,\n  portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  studioPhotos[]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "cv": cv[confirmed == true]{ _key, kind, title, place, year }\n}': ABOUT_QUERY_RESULT;
+    '*[_type == "commissions" && _id == "commissions"][0]{\n  _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime,\n  formFields[]{ _key, key, label, help, placeholder, options, required }, successMessage\n}': COMMISSIONS_QUERY_RESULT;
+    '*[_type == "policyPage" && slug.current == $slug][0]{\n  _id, _type, title, body, effectiveDate, seo{ title, description }\n}': POLICY_QUERY_RESULT;
+    '*[_type == "siteSettings" && _id == "siteSettings"][0]{ _id, contactSubjects }': CONTACT_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

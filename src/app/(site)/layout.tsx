@@ -27,6 +27,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const text = data?.text
   const settings = data?.settings
   const t = (path: string) => editAttr(editing, { id: 'interfaceText', type: 'interfaceText', path })
+  const nav = [
+    ['/shop', 'navShop'],
+    ['/about', 'navAbout'],
+    ['/commissions', 'navCommissions'],
+    ['/contact', 'navContact'],
+  ] as const
 
   return (
     <div
@@ -41,10 +47,17 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         >
           {text?.skipToContent}
         </a>
-        <header className="flex items-baseline justify-between px-6 py-5 md:px-12">
+        <header className="flex flex-wrap items-baseline justify-between gap-4 px-6 py-5 md:px-12">
           <Link href="/" className="font-[family-name:var(--font-display)] text-xl tracking-wide">
             {settings?.siteName}
           </Link>
+          <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {nav.map(([href, key]) => (
+              <Link key={href} href={href} className="underline-offset-4 hover:underline" data-sanity={t(key)}>
+                {text?.[key]}
+              </Link>
+            ))}
+          </nav>
         </header>
         <main id="main">{children}</main>
         <SiteFooter settings={settings} text={text} editing={editing} />

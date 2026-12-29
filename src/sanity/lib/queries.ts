@@ -27,3 +27,48 @@ export const HOME_QUERY = defineQuery(`*[_type == "gallery" && _id == "gallery"]
     works[]->{ ${workCard} }
   }
 }`)
+
+export const SHOP_QUERY = defineQuery(`{
+  "works": *[_type == "work" && hidden != true && defined(slug.current)
+    && (!defined($category) || category->slug.current == $category)
+    && (!defined($status) || availability == $status)
+  ] | order(coalesce(year, 0) desc, _createdAt desc){ ${workCard}, year, "category": category->{ _id, title, "slug": slug.current } },
+  "categories": *[_type == "category" && defined(slug.current)] | order(title asc){ _id, title, "slug": slug.current }
+}`)
+
+export const WORK_QUERY = defineQuery(`*[_type == "work" && slug.current == $slug && hidden != true][0]{
+  ${workCard}, year, materials, dimensions, howMade, quantity, shippingBand,
+  edition, seo{ title, description },
+  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },
+  "category": category->{ title, "slug": slug.current },
+  "series": series->{ title }
+}`)
+
+export const WORK_SLUGS_QUERY = defineQuery(`*[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }`)
+
+export const WORK_CHECKOUT_QUERY = defineQuery(`*[_type == "work" && _id == $id][0]{
+  _id, title, "slug": slug.current, availability, priceOnRequest, price, kind, quantity, shippingBand, hidden,
+  "image": mainImage.asset->url
+}`)
+
+export const SHIPPING_QUERY = defineQuery(`*[_type == "shippingRates" && _id == "shippingRates"][0]{
+  small, medium, large, shipsTo, handlingTime, pickupEnabled, pickupText
+}`)
+
+export const ABOUT_QUERY = defineQuery(`*[_type == "about" && _id == "about"][0]{
+  _id, _type, heading, statement, bio,
+  portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },
+  studioPhotos[]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },
+  "cv": cv[confirmed == true]{ _key, kind, title, place, year }
+}`)
+
+export const COMMISSIONS_QUERY = defineQuery(`*[_type == "commissions" && _id == "commissions"][0]{
+  _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime,
+  formFields[]{ _key, key, label, help, placeholder, options, required }, successMessage
+}`)
+
+export const POLICY_QUERY = defineQuery(`*[_type == "policyPage" && slug.current == $slug][0]{
+  _id, _type, title, body, effectiveDate, seo{ title, description }
+}`)
+
+export const CONTACT_QUERY = defineQuery(`*[_type == "siteSettings" && _id == "siteSettings"][0]{ _id, contactSubjects }`)

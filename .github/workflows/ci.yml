@@ -19,6 +19,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
       EDITABILITY_TEST_SECRET: ${{ secrets.EDITABILITY_TEST_SECRET }}
+      STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_SECRET_KEY }}
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Editability test
         run: npx playwright test tests/editability.spec.ts
+      - name: Shop, checkout and form tests
+        run: npx playwright test tests/shop.spec.ts
       - name: Screenshots
         if: always()
         run: npx playwright test tests/screenshots.spec.ts

@@ -29,6 +29,7 @@ export function EditorBar({ previewLabel, calmLabel, exitLabel, previewAttr, cal
         {fullExperience ? calmLabel : previewLabel}
       </button>
       {outsideStudio && (
+        // eslint-disable-next-line @next/next/no-html-link-for-pages -- an API route that must be a full page load
         <a href="/api/draft-mode/disable" className="rounded-full bg-black/80 px-4 py-2 text-white" data-sanity={exitAttr}>
           {exitLabel}
         </a>
