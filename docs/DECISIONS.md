@@ -27,3 +27,11 @@ Reversible decisions made in Phase 0, one line each with the reason. Decisions t
 - Shop name "The Conchetta"; customer email theconchettagallery@gmail.com: George, 2026-12-29.
 - Hosting on Vercel Hobby (free): George's choice, 2026-12-29. Vercel's Hobby terms say personal or non-commercial use only; Pro is $20/month if that changes.
 - No migration from the live site's Sanity project now: George has the domain but not that data; real photos come from originals.
+- Studio embedded at `/studio` (not standalone): the build prompt asks for it. Sanity now recommends standalone; revisit if build times hurt.
+- Draft previews relay "content changed" through `/api/live` with `browserToken: false`: keeps the Viewer token on the server (Sanity's guidance for shared preview links).
+- Test-only Draft Mode switch `/api/draft-mode/test-enable`: works only with `EDITABILITY_TEST_SECRET` set and never when `VERCEL_ENV=production`; lets the editability test run without a Studio login.
+- `data-sanity` attributes are rendered only in Draft Mode: visitors get clean markup (prompt rule 9).
+- Presets are named radio choices mapped to CSS tokens in `src/app/theme.css`: no raw numbers for the artist.
+- Placeholder photo for seeds is a grey box from placehold.co labelled "[Placeholder: photo of piece]": never a stock photo of a piece.
+- Vercel project not linked to Git: Vercel's GitHub app is installed on gwatkins2090 only, not on watkinsautomation. Previews are uploaded file by file for now.
+- `SKIP_TYPECHECK=1` on Vercel Preview only: uploaded previews omit the generated types file; type checking runs locally and in CI.

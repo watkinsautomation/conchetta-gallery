@@ -42,3 +42,11 @@ Everything the site needs from George or Jennifer. Items marked *placeholder* ha
 - [ ] Who hosts the current live site (for the domain cutover)
 - [ ] Which email gets the Studio editor login (Jennifer)
 - [ ] GitHub repo conchetta-gallery (private), created by George
+
+## Seeded placeholders in Sanity (drafts, 2026-12-29)
+- Work "[Work title] (uses placeholder: every field)", price 154 is the file 02 worked example, grey placeholder photo
+- Room "[Room name] (uses placeholder: Selected works)"
+- Site settings: artist name, one-line description, newsletter invitation (shop name, city and email are real)
+- Words on buttons and messages: every entry is a bracketed placeholder
+- Shipping: small, medium and large charges are 0 until George gives the amounts; handling time and pickup wording are placeholders
+- About, commissions (50% deposit, $500 start, about 6 weeks are file 02 placeholders), one process story, one open studio date, one policy page
