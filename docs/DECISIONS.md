@@ -45,3 +45,11 @@ Reversible decisions made in Phase 0, one line each with the reason. Decisions t
 - Room index: a small "Rooms" button bottom-left opening a list of room links; Escape closes it and returns focus.
 - `PREVIEW_SHOW_DRAFTS=1` (Vercel Preview only) makes private previews render draft content without a Studio sign-in, so placeholder seed data can be reviewed. The code also requires VERCEL_ENV=preview, so Production can never show drafts.
 - Placeholder pictures are generated abstract studies stamped "PLACEHOLDER", made by `seed/placeholder-images/make-placeholders.py`. They are not pictures of real pieces.
+
+## 2026-12-29 opening mockups (George: "a little dull", wants a $50k studio feel)
+- `/mockup/opening?d=frit|molten|kiln` shows three WebGL openings over the same placeholder content, followed by the Selected works room. Preview only: the route returns 404 when VERCEL_ENV is production, and is noindex.
+- 1 Enamel powder: ~20k points sampled from the featured photo's pixels drift as glass powder and fuse into the piece on scroll; a light sweep crosses it; grains then blow past the camera.
+- 2 Molten enamel: one full-screen fragment shader (domain-warped fbm, normals from derivatives, pointer light, softbox streak); a glowing kiln door opens to show the piece.
+- 3 The lit room: R3F scene, kiln-orange light warming to white on a clearcoat photo plane on a lacquer plinth, drei Environment Lightformers for reflections, volumetric spotlight, camera on a Catmull-Rom path into a wall of works.
+- All three load after first paint, render only while on screen, cap DPR at 1.5 to 1.75, and fall back to a still opening for reduced motion or no WebGL.
+- No postprocessing library added yet; bloom would come with the chosen direction.

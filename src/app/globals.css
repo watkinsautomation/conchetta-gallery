@@ -75,3 +75,12 @@ body {
 [data-walk='on'] .door {
   display: block;
 }
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
