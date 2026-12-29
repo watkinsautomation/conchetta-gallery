@@ -57,3 +57,9 @@ Everything the site needs from George or Jennifer. Items marked *placeholder* ha
 - Two process stories, the About heading and statement, the commission heading, intro and four steps, the room introductions, the shop and contact intros, the footer note and the cookie notice.
 - Social links point at the Instagram and Facebook home pages and are labelled "(placeholder)".
 - Commission starting price $500, deposit 50% and "about 6 weeks" are file 02 placeholders.
+
+## George's shop terms, 2026-12-29 (now in the drafts)
+- No returns or exchanges. Every package insured. Each item carefully packaged. Care instructions provided.
+- Shipping: flat rate per size band. Amounts still to come, so checkout keeps refusing until they are entered.
+- Local buyers: pickup or in-person drop-off in the area (pickup wording updated). A drop-off option at checkout still needs its price or "free" from George.
+- Commissions: deposit for materials (amount still a placeholder: 50%), no time frame stated (removed), balance due when finished and before shipping (now in the commission intro).
