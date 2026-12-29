@@ -1,0 +1,51 @@
+/* Design tokens. Sanity presets choose a name; these map each name to colours.
+   Defaults are the "plaster" wall and "copper" accent. */
+:root,
+[data-wall='plaster'] {
+  --wall: #efe9e1;
+  --wall-shadow: #d9d0c4;
+  --ink: #26221e;
+  --ink-soft: #5c544b;
+}
+[data-wall='charcoal'] {
+  --wall: #2b2a28;
+  --wall-shadow: #1c1b1a;
+  --ink: #f2ede6;
+  --ink-soft: #bdb5aa;
+}
+[data-wall='indigo'] {
+  --wall: #1f2640;
+  --wall-shadow: #151a2e;
+  --ink: #eef0f7;
+  --ink-soft: #b4bad1;
+}
+[data-wall='clay'] {
+  --wall: #b9876a;
+  --wall-shadow: #9a6b50;
+  --ink: #1f1713;
+  --ink-soft: #3f2e24;
+}
+
+:root,
+[data-accent='copper'] {
+  --accent: #b5652f;
+}
+[data-accent='verdigris'] {
+  --accent: #3f8f7f;
+}
+[data-accent='gold'] {
+  --accent: #b8902e;
+}
+
+[data-light='gallery'] {
+  --light-intensity: 1;
+  --light-warmth: #ffffff;
+}
+[data-light='evening'] {
+  --light-intensity: 0.75;
+  --light-warmth: #ffd9a8;
+}
+[data-light='spotlight'] {
+  --light-intensity: 1.3;
+  --light-warmth: #fff3e0;
+}

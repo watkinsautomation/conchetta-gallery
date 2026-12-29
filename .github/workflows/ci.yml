@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: 7tso1loi
+      NEXT_PUBLIC_SANITY_DATASET: production
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      SANITY_API_READ_TOKEN: ${{ secrets.SANITY_API_READ_TOKEN }}
+      EDITABILITY_TEST_SECRET: ${{ secrets.EDITABILITY_TEST_SECRET }}
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.21
+          cache: npm
+      - run: npm ci
+      - name: Types are up to date
+        run: npm run typegen && git diff --exit-code -- src/sanity/types.ts src/sanity/extract.json
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Editability test
+        run: npx playwright test tests/editability.spec.ts
+      - name: Screenshots
+        if: always()
+        run: npx playwright test tests/screenshots.spec.ts
+      - name: Publish screenshots to the ci-screenshots branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          set -e
+          [ -d screenshots ] || exit 0
+          mkdir -p /tmp/shots && cp -r screenshots/. /tmp/shots/
+          if [ -d playwright-report ]; then cp -r playwright-report /tmp/shots/report; fi
+          cd /tmp/shots
+          git init -q -b ci-screenshots
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          echo "Commit ${GITHUB_SHA}" > COMMIT.txt
+          git add -A && git commit -q -m "Screenshots for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-screenshots
