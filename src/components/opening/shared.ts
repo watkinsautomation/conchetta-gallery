@@ -15,3 +15,7 @@ export const smooth = (a: number, b: number, v: number) => {
   const t = clamp01((v - a) / (b - a))
   return t * t * (3 - 2 * t)
 }
+
+/** The three openings George can switch between in the editor (Arrival room → Opening). */
+export type OpeningEffect = 'powder' | 'molten' | 'room'
+export const OPENING_EFFECTS: OpeningEffect[] = ['powder', 'molten', 'room']

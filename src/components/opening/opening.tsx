@@ -3,16 +3,13 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useMotion } from '../motion'
-import { smooth, type OpeningImage, type OpeningState } from './shared'
+import { smooth, type OpeningEffect, type OpeningImage, type OpeningState } from './shared'
 
 // Three.js code loads after first paint, and only for the effect shown.
 const PowderScene = dynamic(() => import('./scene-frit'), { ssr: false })
 const MoltenScene = dynamic(() => import('./scene-molten'), { ssr: false })
 const RoomScene = dynamic(() => import('./scene-kiln'), { ssr: false })
 
-/** The three openings George can switch between in the editor (Arrival room → Opening). */
-export type OpeningEffect = 'powder' | 'molten' | 'room'
-export const OPENING_EFFECTS: OpeningEffect[] = ['powder', 'molten', 'room']
 
 const noSubscribe = () => () => {}
 
