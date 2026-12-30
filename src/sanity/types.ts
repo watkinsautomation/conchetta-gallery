@@ -482,6 +482,7 @@ export type ArrivalRoom = {
   plinth?: "stone" | "oak" | "black";
   accent?: "copper" | "verdigris" | "gold";
   intro?: string;
+  opening?: "powder" | "molten" | "room" | "still";
   featuredWork?: WorkReference;
 };
 
@@ -985,7 +986,7 @@ export type SITE_SEO_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: HOME_QUERY
-// Query: {  "gallery": *[_type == "gallery" && _id == "gallery"][0]{    _id, _type,    rooms[]{      _key, _type, title, "anchor": anchor.current, hidden, intro,      wallTone, lighting, layout, plinth, accent,      featuredWork->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      works[]->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }    }  },  "about": *[_type == "about" && _id == "about"][0]{    _id, _type, heading, statement,    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  "commissions": *[_type == "commissions" && _id == "commissions"][0]{    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime  },  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }}
+// Query: {  "gallery": *[_type == "gallery" && _id == "gallery"][0]{    _id, _type,    rooms[]{      _key, _type, title, "anchor": anchor.current, hidden, intro,      wallTone, lighting, layout, plinth, accent,      opening,      featuredWork->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      works[]->{   _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }, year, materials, dimensions },      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }    }  },  "about": *[_type == "about" && _id == "about"][0]{    _id, _type, heading, statement,    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }  },  "commissions": *[_type == "commissions" && _id == "commissions"][0]{    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime  },  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }}
 export type HOME_QUERY_RESULT = {
   gallery: {
     _id: "gallery";
@@ -1003,6 +1004,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: "molten" | "powder" | "room" | "still" | null;
           featuredWork: {
             _id: string;
             _type: "work";
@@ -1039,6 +1041,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: Array<{
             _id: string;
@@ -1075,6 +1078,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: null;
           stories: null;
@@ -1091,6 +1095,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: null;
           stories: null;
@@ -1107,6 +1112,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: null;
           stories: Array<{
@@ -1161,6 +1167,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: Array<{
             _id: string;
@@ -1197,6 +1204,7 @@ export type HOME_QUERY_RESULT = {
           layout: "pair" | "row" | "single" | null;
           plinth: "black" | "oak" | "stone" | null;
           accent: "copper" | "gold" | "verdigris" | null;
+          opening: null;
           featuredWork: null;
           works: null;
           stories: null;
@@ -1600,7 +1608,7 @@ declare global {
   interface SanityQueries {
     '{\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{\n    _id, _type, siteName, artistName, positioning, city, email, phone, newsletterText,\n    social[]{ _key, label, url },\n    defaultWallTone, defaultAccent\n  },\n  "text": *[_type == "interfaceText" && _id == "interfaceText"][0]\n}': SITE_CHROME_QUERY_RESULT;
     '*[_type == "siteSettings" && _id == "siteSettings"][0]{\n  siteName, positioning, city, seo{ title, description }\n}': SITE_SEO_QUERY_RESULT;
-    '{\n  "gallery": *[_type == "gallery" && _id == "gallery"][0]{\n    _id, _type,\n    rooms[]{\n      _key, _type, title, "anchor": anchor.current, hidden, intro,\n      wallTone, lighting, layout, plinth, accent,\n      featuredWork->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      works[]->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }\n    }\n  },\n  "about": *[_type == "about" && _id == "about"][0]{\n    _id, _type, heading, statement,\n    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  "commissions": *[_type == "commissions" && _id == "commissions"][0]{\n    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime\n  },\n  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }\n}': HOME_QUERY_RESULT;
+    '{\n  "gallery": *[_type == "gallery" && _id == "gallery"][0]{\n    _id, _type,\n    rooms[]{\n      _key, _type, title, "anchor": anchor.current, hidden, intro,\n      wallTone, lighting, layout, plinth, accent,\n      opening,\n      featuredWork->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      works[]->{ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions },\n      stories[]->{ _id, _type, title, text, image{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions } }\n    }\n  },\n  "about": *[_type == "about" && _id == "about"][0]{\n    _id, _type, heading, statement,\n    portrait{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n    studioPhotos[0...2]{ _key, asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n  },\n  "commissions": *[_type == "commissions" && _id == "commissions"][0]{\n    _id, _type, heading, intro, steps[]{ _key, title, text }, startingPrice, depositPercent, typicalTime\n  },\n  "events": *[_type == "event" && dateTime(start) > dateTime(now())] | order(start asc)[0...3]{ _id, _type, title, start, end, place, note }\n}': HOME_QUERY_RESULT;
     '{\n  "works": *[_type == "work" && hidden != true && defined(slug.current)\n    && (!defined($category) || category->slug.current == $category)\n    && (!defined($status) || availability == $status)\n  ] | order(coalesce(year, 0) desc, _createdAt desc){ \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, "category": category->{ _id, title, "slug": slug.current } },\n  "categories": *[_type == "category" && defined(slug.current)] | order(title asc){ _id, title, "slug": slug.current }\n}': SHOP_QUERY_RESULT;
     '*[_type == "work" && slug.current == $slug && hidden != true][0]{\n  \n  _id, _type, title, "slug": slug.current, availability, priceOnRequest, price, kind,\n  mainImage{ asset, hotspot, crop, alt, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions }\n, year, materials, dimensions, howMade, quantity, shippingBand,\n  edition, seo{ title, description },\n  images[]{ _key, asset, hotspot, crop, alt, caption, "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions },\n  "category": category->{ title, "slug": slug.current },\n  "series": series->{ title }\n}': WORK_QUERY_RESULT;
     '*[_type == "work" && defined(slug.current) && hidden != true]{ "slug": slug.current }': WORK_SLUGS_QUERY_RESULT;

@@ -32,6 +32,7 @@ export type GalleryRoom = {
   layout?: string | null
   plinth?: string | null
   accent?: string | null
+  opening?: string | null
   featuredWork?: GalleryWork | null
   works?: (GalleryWork | null)[] | null
   stories?: (Story | null)[] | null

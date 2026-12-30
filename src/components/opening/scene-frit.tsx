@@ -96,6 +96,10 @@ function sample(img: HTMLImageElement, aspect: number): Grains {
         b = data[i + 2]! / 255
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
       if (lum < 0.11) continue
+      // Feather the edges, so a photo with a full background dissolves into the dark
+      // instead of ending in a hard rectangle.
+      const edge = Math.min(x / w, 1 - x / w, y / h, 1 - y / h) / 0.14
+      if (edge < 1 && Math.random() > edge * edge) continue
       pos.push((x / w - 0.5) * width + (Math.random() - 0.5) * 0.006, (0.5 - y / h) * height + (Math.random() - 0.5) * 0.006, (Math.random() - 0.5) * 0.02)
       col.push(r, g, b)
     }
@@ -173,11 +177,26 @@ function Powder({ image, state }: { image: OpeningImage; state: RefObject<Openin
 }
 
 /** Once the grains have settled, the photograph itself fades up underneath: the powder has fused. */
+/** A soft-edged white rectangle: the fused photo fades out toward its borders. */
+function featherMask() {
+  const n = 256
+  const c = document.createElement('canvas')
+  c.width = c.height = n
+  const ctx = c.getContext('2d')!
+  ctx.fillStyle = '#000'
+  ctx.fillRect(0, 0, n, n)
+  ctx.filter = `blur(${n * 0.06}px)`
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(n * 0.1, n * 0.1, n * 0.8, n * 0.8)
+  return new THREE.CanvasTexture(c)
+}
+
 function Fused({ image, state }: { image: OpeningImage; state: RefObject<OpeningState> }) {
   const tex = useLoader(THREE.TextureLoader, image.url)
   tex.colorSpace = THREE.SRGBColorSpace
   const mat = useRef<THREE.MeshBasicMaterial>(null)
   const shown = useRef(0)
+  const feather = useMemo(() => featherMask(), [])
   useFrame((_, delta) => {
     const p = state.current?.p ?? 0
     const target = Math.min(1, Math.max(0, (p - 0.5) / 0.12)) * (1 - Math.min(1, Math.max(0, (p - 0.72) / 0.08)))
@@ -188,7 +207,7 @@ function Fused({ image, state }: { image: OpeningImage; state: RefObject<Opening
   return (
     <mesh position={[0, 0, -0.02]}>
       <planeGeometry args={[h * (image.width / image.height), h]} />
-      <meshBasicMaterial ref={mat} map={tex} transparent opacity={0} depthWrite={false} toneMapped={false} />
+      <meshBasicMaterial ref={mat} map={tex} alphaMap={feather} transparent opacity={0} depthWrite={false} toneMapped={false} />
     </mesh>
   )
 }

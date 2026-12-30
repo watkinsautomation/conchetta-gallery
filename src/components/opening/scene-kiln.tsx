@@ -34,8 +34,8 @@ const lookPath = new THREE.CatmullRomCurve3([
 
 /**
  * The photograph with its dark backdrop cut away, so the piece stands in the
- * room instead of a photo panel. Mockup only: real photographs need a clean
- * cut-out (or a backdrop colour this threshold can find).
+ * room instead of a photo panel. Only for photos shot on a dark backdrop (the
+ * corners are checked); any other photo hangs whole, like a framed print.
  */
 function useCutout(tex: THREE.Texture) {
   return useMemo(() => {
@@ -48,6 +48,12 @@ function useCutout(tex: THREE.Texture) {
     const ctx = c.getContext('2d')!
     ctx.drawImage(img, 0, 0, w, h)
     const d = ctx.getImageData(0, 0, w, h)
+    const lumAt = (x: number, y: number) => {
+      const i = (y * w + x) * 4
+      return (0.2126 * d.data[i]! + 0.7152 * d.data[i + 1]! + 0.0722 * d.data[i + 2]!) / 255
+    }
+    const corners = [lumAt(2, 2), lumAt(w - 3, 2), lumAt(2, Math.floor(h * 0.85)), lumAt(w - 3, Math.floor(h * 0.85))]
+    if (Math.max(...corners) > 0.12) return null
     for (let i = 0; i < d.data.length; i += 4) {
       const lum = (0.2126 * d.data[i]! + 0.7152 * d.data[i + 1]! + 0.0722 * d.data[i + 2]!) / 255
       const a = Math.min(1, Math.max(0, (lum - 0.09) / 0.05))
@@ -58,8 +64,7 @@ function useCutout(tex: THREE.Texture) {
     ctx.putImageData(d, 0, 0)
     ctx.fillStyle = '#000'
     ctx.fillRect(0, h * 0.9, w, h * 0.1)
-    const t = new THREE.CanvasTexture(c)
-    return t
+    return new THREE.CanvasTexture(c)
   }, [tex])
 }
 
@@ -71,7 +76,7 @@ function Piece({ url, aspect, position, height, gloss = 1 }: { url: string; aspe
   return (
     <mesh position={position} castShadow>
       <planeGeometry args={[height * aspect, height]} />
-      <meshPhysicalMaterial map={tex} alphaMap={alpha} alphaTest={0.5} roughness={0.3} clearcoat={gloss} clearcoatRoughness={0.05} bumpMap={tex} bumpScale={0.25} side={THREE.DoubleSide} />
+      <meshPhysicalMaterial map={tex} alphaMap={alpha ?? undefined} alphaTest={alpha ? 0.5 : 0} roughness={0.3} clearcoat={gloss} clearcoatRoughness={0.05} bumpMap={tex} bumpScale={0.25} side={THREE.DoubleSide} />
     </mesh>
   )
 }

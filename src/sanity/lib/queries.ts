@@ -28,6 +28,7 @@ export const HOME_QUERY = defineQuery(`{
     rooms[]{
       _key, _type, title, "anchor": anchor.current, hidden, intro,
       wallTone, lighting, layout, plinth, accent,
+      opening,
       featuredWork->{ ${workInRoom} },
       works[]->{ ${workInRoom} },
       stories[]->{ _id, _type, title, text, image{ ${img} } }

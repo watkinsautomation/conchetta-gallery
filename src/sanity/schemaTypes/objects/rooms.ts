@@ -54,6 +54,23 @@ const roomTitles: Record<string, string> = {
 
 export const arrivalRoom = room('arrivalRoom', 'Arrival', [
   defineField({
+    name: 'opening',
+    title: 'Opening',
+    description: 'How the home page opens as visitors scroll. People who turn off motion, and the editor, always see the still version.',
+    type: 'string',
+    group: 'content',
+    initialValue: 'powder',
+    options: {
+      layout: 'radio',
+      list: [
+        { title: 'Enamel powder: glass grains fuse into the piece', value: 'powder' },
+        { title: 'Molten enamel: a glowing kiln door opens on the piece', value: 'molten' },
+        { title: 'The lit room: the camera walks into a lit gallery', value: 'room' },
+        { title: 'Still: no moving opening', value: 'still' },
+      ],
+    },
+  }),
+  defineField({
     name: 'featuredWork',
     title: 'The piece people see first',
     type: 'reference',

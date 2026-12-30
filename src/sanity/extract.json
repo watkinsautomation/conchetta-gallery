@@ -3610,6 +3610,31 @@
           },
           "optional": true
         },
+        "opening": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "union",
+            "of": [
+              {
+                "type": "string",
+                "value": "powder"
+              },
+              {
+                "type": "string",
+                "value": "molten"
+              },
+              {
+                "type": "string",
+                "value": "room"
+              },
+              {
+                "type": "string",
+                "value": "still"
+              }
+            ]
+          },
+          "optional": true
+        },
         "featuredWork": {
           "type": "objectAttribute",
           "value": {

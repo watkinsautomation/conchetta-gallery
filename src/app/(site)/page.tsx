@@ -10,9 +10,26 @@ import { AvailableRoom, CommissionsRoom, ContactRoom, ProcessRoom, StudioRoom } 
 import { GalleryWalk } from '@/components/gallery/gallery-walk'
 import { RoomIndex } from '@/components/gallery/room-index'
 import { roomId } from '@/components/gallery/room-shell'
-import type { GalleryRoom, Text } from '@/components/gallery/types'
+import type { GalleryRoom, GalleryWork, Text } from '@/components/gallery/types'
+import { Opening, OPENING_EFFECTS, type OpeningEffect } from '@/components/opening/opening'
+import type { OpeningImage } from '@/components/opening/shared'
+import { WorkLabel } from '@/components/gallery/work-label'
+import { urlFor } from '@/sanity/lib/image'
 
-export default async function HomePage() {
+function toImage(work: GalleryWork | null | undefined, width: number): OpeningImage | null {
+  const img = work?.mainImage
+  if (!img?.asset) return null
+  return {
+    url: urlFor(img as Parameters<typeof urlFor>[0]).width(width).auto('format').url(),
+    width: img.dimensions?.width ?? 1200,
+    height: img.dimensions?.height ?? 1500,
+  }
+}
+
+const isEffect = (v: string | null | undefined): v is OpeningEffect => OPENING_EFFECTS.includes(v as OpeningEffect)
+
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ opening?: string }> }) {
+  const { opening: tryOpening } = await searchParams
   const { isEnabled: editing } = await draftMode()
   const [{ data }, { data: chrome }] = await Promise.all([sanityFetch({ query: HOME_QUERY }), sanityFetch({ query: SITE_CHROME_QUERY })])
   const gallery = data?.gallery
@@ -22,6 +39,11 @@ export default async function HomePage() {
   // Hidden rooms stay reachable in the editor, never for visitors.
   const rooms = ((gallery.rooms ?? []) as GalleryRoom[]).filter((r) => editing || !stegaClean(r.hidden))
   const common = { galleryId: gallery._id, text, editing }
+  const s = (path: string) => editAttr(editing, { id: 'siteSettings', type: 'siteSettings', path })
+  const selected = rooms.find((r) => stegaClean(r._type) === 'selectedWorksRoom')
+  const wallWorks = (selected?.works ?? [])
+    .map((w) => toImage(w, 900))
+    .filter((x): x is OpeningImage => Boolean(x))
 
   return (
     <>
@@ -29,8 +51,42 @@ export default async function HomePage() {
         {rooms.map((room, index) => {
           const props = { ...common, room, index }
           switch (stegaClean(room._type)) {
-            case 'arrivalRoom':
-              return <ArrivalRoom key={room._key} {...props} settings={settings} />
+            case 'arrivalRoom': {
+              const still = <ArrivalRoom {...props} settings={settings} />
+              // On a private preview, ?opening=powder|molten|room tries another opening without saving.
+              const chosen = process.env.VERCEL_ENV !== 'production' && isEffect(tryOpening) ? tryOpening : stegaClean(room.opening) ?? 'powder'
+              if (!isEffect(chosen)) return <div key={room._key}>{still}</div>
+              const work = room.featuredWork
+              return (
+                <Opening
+                  key={`${room._key}-${chosen}`}
+                  effect={chosen}
+                  featured={toImage(work, 1400)}
+                  works={wallWorks}
+                  still={still}
+                  title={
+                    <>
+                      <p className="label text-[var(--ink-soft)]">
+                        <span data-sanity={s('artistName')}>{settings?.artistName}</span>
+                        {settings?.artistName && settings?.city && <span aria-hidden> · </span>}
+                        <span data-sanity={s('city')}>{settings?.city}</span>
+                      </p>
+                      <h1 className="font-[family-name:var(--font-display)] text-[clamp(3rem,8vw,8.5rem)] leading-[0.9] font-light text-[var(--ink)] [text-shadow:0_2px_30px_rgba(0,0,0,0.6)]">
+                        {settings?.siteName}
+                      </h1>
+                      {settings?.positioning && (
+                        <p className="font-[family-name:var(--font-display)] text-xl text-[var(--ink-soft)] italic md:text-2xl">{settings.positioning}</p>
+                      )}
+                      {work && (
+                        <div className="mt-4 [text-shadow:0_1px_16px_rgba(0,0,0,0.7)]">
+                          <WorkLabel work={work} text={text} editing={editing} align="center" />
+                        </div>
+                      )}
+                    </>
+                  }
+                />
+              )
+            }
             case 'selectedWorksRoom':
               return <SelectedWorksRoom key={room._key} {...props} />
             case 'processRoom':
