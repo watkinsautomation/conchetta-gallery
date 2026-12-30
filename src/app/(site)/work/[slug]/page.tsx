@@ -4,7 +4,7 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { stegaClean } from 'next-sanity'
 import { sanityFetch } from '@/sanity/lib/live'
-import { SHIPPING_QUERY, SITE_CHROME_QUERY, WORK_QUERY, WORK_SLUGS_QUERY } from '@/sanity/lib/queries'
+import { SHIPPING_QUERY, SITE_CHROME_QUERY, WORK_QUERY } from '@/sanity/lib/queries'
 import { editAttr } from '@/sanity/lib/edit'
 import { urlFor } from '@/sanity/lib/image'
 import { SanityImage } from '@/components/sanity-image'
@@ -15,10 +15,8 @@ import { textAttr } from '@/components/text-attr'
 type Params = Promise<{ slug: string }>
 type Search = Promise<{ reserved?: string; error?: string }>
 
-export async function generateStaticParams() {
-  const { data } = await sanityFetch({ query: WORK_SLUGS_QUERY, perspective: 'published', stega: false })
-  return (data ?? []).filter((d) => d.slug).map((d) => ({ slug: d.slug as string }))
-}
+// No generateStaticParams: the page reads ?reserved / ?error and Draft Mode, so it is
+// rendered per request (prices and availability stay fresh; Sanity Live keeps it fast).
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params
