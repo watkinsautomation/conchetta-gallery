@@ -105,7 +105,7 @@ export default async function WorkPage({ params, searchParams }: { params: Param
 
           <div className="mt-8 flex flex-wrap gap-3">
             {canBuy && (
-              <form method="post" action="/api/checkout" className="flex flex-col gap-4">
+              <form method="post" action="/api/checkout" className="flex w-full flex-col gap-4">
                 <input type="hidden" name="workId" value={stegaClean(work._id)} />
                 {choices.length > 1 && (
                   <fieldset className="flex flex-col gap-2 text-sm" data-testid="ship-to">
