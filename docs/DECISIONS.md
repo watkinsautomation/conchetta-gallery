@@ -53,3 +53,12 @@ Reversible decisions made in Phase 0, one line each with the reason. Decisions t
 - 3 The lit room: R3F scene, kiln-orange light warming to white on a clearcoat photo plane on a lacquer plinth, drei Environment Lightformers for reflections, volumetric spotlight, camera on a Catmull-Rom path into a wall of works.
 - All three load after first paint, render only while on screen, cap DPR at 1.5 to 1.75, and fall back to a still opening for reduced motion or no WebGL.
 - No postprocessing library added yet; bloom would come with the chosen direction.
+
+## Home page opening (George, 2026-12-29)
+- George chose **Enamel powder** "for now" and asked to keep the other two on deck.
+- Arrival room → **Opening** in the editor: Enamel powder (default), Molten enamel, The lit room, or Still. Switching needs no deploy.
+- Private previews only: `/?opening=powder|molten|room` tries one without saving.
+- The editor, reduced-motion visitors and browsers without WebGL always get the still Arrival room, so every word stays click-to-edit.
+- Real photos with full backgrounds: powder feathers the edges; the lit room cuts out only photos shot on a dark backdrop, others hang whole.
+- The /mockup/opening route was removed.
+- Open: the still Arrival room's plinth looks detached under photos with a background (it was designed for cut-out pieces on black).
